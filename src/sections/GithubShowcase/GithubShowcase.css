@@ -1,0 +1,160 @@
+/* ===== GITHUB ACTIVITY SHOWCASE ===== */
+.github-section {
+  background: var(--bg-sub);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.github-card {
+  background: var(--bg-card);
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+}
+
+.github-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.github-profile {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.github-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-sub);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.github-username {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.github-repo-count {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.btn-github-link {
+  font-size: 13px;
+  padding: 8px 16px;
+}
+
+/* Stats Row */
+.github-stats-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 24px 0;
+  margin: 28px 0;
+}
+
+@media (max-width: 768px) {
+  .github-stats-bar {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .github-stats-bar {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+.git-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.git-stat-val {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.git-stat-lbl {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+/* Grid Visual Area */
+.github-grid-scroll-container {
+  overflow-x: auto;
+  padding-bottom: 10px;
+}
+
+.github-grid-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: max-content;
+  margin: 0 auto;
+}
+
+.git-row {
+  display: flex;
+  gap: 5px;
+}
+
+.git-cell {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  transition: transform var(--transition-fast);
+}
+
+.git-cell:hover {
+  transform: scale(1.15);
+}
+
+/* Cell Colors - standard Github color hierarchy */
+.level-0 { background-color: #EBEDF0; }
+.level-1 { background-color: #9BE9A8; }
+.level-2 { background-color: #40C463; }
+.level-3 { background-color: #216E39; }
+
+/* Grid Legend Footer */
+.github-grid-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.git-legend-text {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.git-legend-cells {
+  display: flex;
+  gap: 4px;
+}
+
+.git-legend-cells .git-cell {
+  width: 11px;
+  height: 11px;
+}

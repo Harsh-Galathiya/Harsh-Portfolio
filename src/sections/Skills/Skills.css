@@ -1,0 +1,113 @@
+/* ===== SKILLS SECTION STYLE ===== */
+.skills-section {
+  background: var(--bg);
+}
+
+.skills-categories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 36px;
+  margin-top: 48px;
+}
+
+@media (max-width: 1024px) {
+  .skills-categories-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+}
+
+@media (max-width: 640px) {
+  .skills-categories-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}
+
+.category-column-title {
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+  border-bottom: 1.5px solid var(--border);
+  padding-bottom: 10px;
+}
+
+.skills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Skill Card */
+.skill-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.skill-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.skill-icon-wrapper {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-sub);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform var(--transition-normal), background var(--transition-normal), color var(--transition-normal);
+}
+
+.skill-card:hover .skill-icon-wrapper {
+  transform: rotate(6deg) scale(1.05);
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+}
+
+.skill-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.skill-name {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* Proficiency Dots */
+.proficiency-dots {
+  display: flex;
+  gap: 4px;
+}
+
+.prof-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: var(--radius-full);
+  background: var(--border);
+}
+
+.prof-dot.filled {
+  background: #22c55e;
+}
+
+/* Description styling */
+.skill-card-desc {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-sub);
+  margin-top: 12px;
+}
