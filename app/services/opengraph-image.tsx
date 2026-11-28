@@ -1,4 +1,3 @@
-export const runtime = "edge";
 import { socialImage } from "@/lib/og";
 import { seo } from "@/content/site";
 export const alt = seo.services.title;

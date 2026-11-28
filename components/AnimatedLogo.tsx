@@ -69,7 +69,7 @@ export default function AnimatedLogo({ active, size = 40 }: { active: boolean; s
 
   return (
     <span aria-hidden="true" className="relative block shrink-0 overflow-hidden rounded-full" style={{ width: size, height: size }}>
-      <Image src="/mascot.png" alt="" width={size} height={size} priority className="h-full w-full object-cover" />
+      <Image src="/mascot.png" alt="" width={size} height={size} priority unoptimized className="h-full w-full object-cover" />
       <span
         ref={container}
         className="pointer-events-none absolute inset-0 block"

@@ -13,7 +13,7 @@ export default function NavigationLoader({ children }: { children: React.ReactNo
   const [section, setSection] = useState(false);
   const started = useRef(0);
   const content = useRef<HTMLDivElement>(null);
-  const sectionTimer = useRef<ReturnType<typeof setTimeout>>();
+  const sectionTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const focusAfterNavigation = useRef(false);
   const sectionTarget = useRef<HTMLElement | null>(null);
 
