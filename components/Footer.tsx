@@ -42,7 +42,7 @@ export default function Footer() {
             </AnimatePresence>
             <div className={styles.mascotColumn}>
               <button type="button" className={styles.mascot} onClick={() => setBubble((current) => (current + 1) % lines.length)} aria-label={footer.mascotLabel} aria-describedby="footer-mascot-message">
-                <Image src="/mascot.png" alt="" width={180} height={180} className="object-cover" />
+                <Image src="/mascot.png" alt="" width={180} height={180} unoptimized className="object-cover" />
               </button>
               <span className={styles.label}>{footer.tap}</span>
             </div>

@@ -1,3 +1,5 @@
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -7,5 +9,7 @@ const nextConfig = {
     return [{ source: "/app-dev", destination: "/app-icon-studio", permanent: true }];
   },
 };
+
+initOpenNextCloudflareForDev();
 
 export default nextConfig;
