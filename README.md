@@ -19,7 +19,7 @@ npm run deploy             # Build and deploy when you explicitly choose to depl
 
 In Cloudflare Workers Builds, set the build command to `npm run build:cloudflare`
 and the deploy command to `npm run deploy:cloudflare`. The Worker name is
-`harsh-portfolio`; no R2 bucket or Cloudflare Images service is required for the
+`app`; no R2 bucket or Cloudflare Images service is required for the
 current static content. Do not configure production secrets in the repository.
 
 ## Customise

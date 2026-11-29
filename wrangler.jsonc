@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "harsh-portfolio",
+  "name": "app",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-11-28",
   "compatibility_flags": ["nodejs_compat"],
@@ -11,9 +11,10 @@
   "services": [
     {
       "binding": "WORKER_SELF_REFERENCE",
-      "service": "harsh-portfolio"
+      "service": "app"
     }
   ],
+  "previews": {},
   "observability": {
     "enabled": true
   }
