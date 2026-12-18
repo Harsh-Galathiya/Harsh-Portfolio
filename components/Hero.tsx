@@ -1,12 +1,11 @@
 "use client";
 
-
 import { home, ui } from "@/content/site";
-import { motion } from "framer-motion";
-import Link from "next/link";
 
-// Abstract Phone Mockup matching the spec:
-// "Phone mockup: rounded frame (radius 42px to 48px), inner screen with abstract bars, circles and a primary pill button. Built from plain divs, with no images."
+import Link from "next/link";
+import styles from "./home/HomeIntro.module.css";
+
+// Abstract Phone Mockup preserved for secondary pages & fallback states.
 export function SpecPhoneMockup({ screen = "default" }: { screen?: "default" | "wireframe" | "design" | "code" | "release" }) {
   return (
     <div
@@ -85,7 +84,6 @@ export function SpecPhoneMockup({ screen = "default" }: { screen?: "default" | "
 
         {(screen === "default" || screen === "design") && (
           <>
-            {/* Top abstract header */}
             <div className="space-y-3">
               <div className="flex justify-between items-center">
                 <div className="w-9 h-9 rounded-full bg-white shadow-sm flex items-center justify-center text-xs font-bold text-[#2B35FF]">
@@ -97,7 +95,6 @@ export function SpecPhoneMockup({ screen = "default" }: { screen?: "default" | "
               <div className="w-1/2 h-2.5 rounded-md bg-[#5E5E58]/40" />
             </div>
 
-            {/* Middle abstract cards */}
             <div className="space-y-2.5 my-auto">
               <div className="rounded-2xl p-4 bg-white shadow-sm space-y-2 border border-white/60">
                 <div className="flex justify-between items-center">
@@ -114,7 +111,6 @@ export function SpecPhoneMockup({ screen = "default" }: { screen?: "default" | "
               </div>
             </div>
 
-            {/* Bottom primary pill button */}
             <div className="w-full">
               <div
                 className="w-full py-3 rounded-full text-center text-xs font-medium text-white shadow-md transition-transform"
@@ -132,66 +128,15 @@ export function SpecPhoneMockup({ screen = "default" }: { screen?: "default" | "
 
 export default function Hero() {
   return (
-    <section aria-label={home.hero.heading} data-mindset={home.hero.mindset} className="pt-36 md:pt-44 pb-20 md:pb-28 px-6 md:px-12" style={{ background: "#F5F5F1" }}>
-      <div className="mx-auto max-w-[1296px]">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          {/* Left Text Column */}
-          <div className="lg:col-span-7">
-            {/* Availability Pill */}
-            <div className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 mb-8 hairline-border bg-white">
-              <span className="w-2 h-2 rounded-full bg-[#2B35FF] availability-dot" />
-              <span className="mono-label text-[12px] text-ink lowercase">
-                {home.hero.eyebrow}
-              </span>
-            </div>
-
-            {/* Headline with Bricolage Grotesque and Instrument Serif italic */}
-            <h1
-              className="font-medium tracking-tightest text-ink mb-8"
-              style={{
-                fontSize: "clamp(44px, 6.8vw, 96px)",
-                lineHeight: "0.98",
-                letterSpacing: "-0.035em",
-              }}
-            ><span className="block text-base md:text-lg tracking-normal leading-relaxed mb-5">{home.hero.heading}</span>{home.heroLead} <span className="font-serif italic text-[#2B35FF] font-normal">{home.heroHighlight}</span><br />{home.heroEnd}</h1>
-
-            {/* Short intro */}
-            <p className="text-[19px] md:text-[21px] text-[#5E5E58] leading-relaxed mb-10 max-w-xl font-normal">{home.hero.body}</p>
-
-            {/* CTAs */}
-            <div className="flex flex-wrap items-center gap-4">
-              <Link
-                href="/work"
-                className="rounded-full px-8 py-3.5 text-[15px] font-medium text-white transition-all hover:scale-[1.02]"
-                style={{ background: "#121212" }}
-                onMouseEnter={(e) => { e.currentTarget.style.background = "#2B35FF"; }}
-                onMouseLeave={(e) => { e.currentTarget.style.background = "#121212"; }}
-              >
-                {home.hero.cta?.label}
-              </Link>
-              <Link
-                href="#hiring"
-                className="rounded-full px-8 py-3.5 text-[15px] font-medium text-ink hairline-border bg-white transition-all hover:border-[#2B35FF] hover:text-[#2B35FF]"
-              >
-                {home.hiringCta}
-              </Link>
-            </div>
-          </div>
-
-          {/* Right Accent Panel holding Phone Mockup */}
-          <div className="lg:col-span-5 flex justify-center lg:justify-end">
-            <div
-              className="relative w-full max-w-[420px] rounded-[36px] p-8 md:p-10 flex items-center justify-center"
-              style={{
-                background: "#2B35FF",
-                boxShadow: "0 20px 50px rgba(43, 53, 255, 0.18)",
-              }}
-            >
-              <SpecPhoneMockup screen="default" />
-            </div>
-          </div>
-        </div>
+    <section aria-labelledby="hero-heading" className={styles.hero}>
+      <div className={styles.heroMain}>
+        <p className="mono-label">{home.hero.eyebrow}</p>
+        <h1 id="hero-heading">Your next app.<br />Built to <em>feel right.</em></h1>
+        <p className={styles.heroBody}>{home.hero.body}</p>
+        <div className={styles.actions}><Link href="#selected-work" className={styles.primary}>Explore my work <span aria-hidden="true">↗</span></Link><Link href="/contact" className={styles.secondary}>Let’s talk about your app <span aria-hidden="true">→</span></Link></div>
+        <div className={styles.heroProof}><span>React Native & Expo</span><i aria-hidden="true">✳</i><span>Figma to code</span><i aria-hidden="true">✳</i><span>UI/UX design</span></div>
       </div>
+      <div className={styles.heroBottom}><span>Built with care. Designed for people.</span><span>3 selected apps & games · Design to code</span><a href="#choose-your-path">Find your starting point <span aria-hidden="true">↓</span></a></div>
     </section>
   );
 }

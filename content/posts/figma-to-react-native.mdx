@@ -1,44 +1,61 @@
 ---
 slug: "figma-to-react-native"
 title: "Figma to React Native without losing the details"
-description: "Plan a Figma to React Native workflow that keeps spacing, screen states and interactions connected. Preview the outline and the questions this guide explores."
-keyword: "Figma to React Native"
-datePublished: null
+description: "Turn Figma designs into React Native screens with a practical workflow for shared tokens, reusable components, app states, and device reviews."
+datePublished: "2026-12-17"
 category: "Design to code"
-readingTime: "[Reading time after editing]"
-status: "draft"
-mindset: "developer"
-searchIntent: "Learn a practical design-to-code workflow"
+readingTime: "4 min read"
+status: "published"
 ---
 
-A Figma screen shows a moment. A mobile app has to handle what happens before and after it: a loading request, a long label, an empty list, or a keyboard covering the next action. Moving from Figma to React Native starts with making those moments visible. This guide will explore a small workflow for agreeing on screen states, mapping reusable elements, and reviewing an implementation against its design. The aim is to give designers and developers a shared way to discuss the details before those details turn into rework.
+A Figma screen captures a moment. An app has to handle the moments around it: a slow request, a long name, an empty list, or a keyboard covering the next action. A useful design-to-code workflow makes those situations part of the design, rather than surprises during development.
 
-## Start with the user flow, not an isolated screen
+The aim is to preserve the reason behind the layout. A button is prominent because it moves someone forward. A label sits beside a value because they belong together. When the implementation keeps those relationships intact, the result can adapt to real devices without losing the design.
 
-[Draft section to write and verify.]
+## Start with the journey
 
-## List loading, empty and error states
+Before building a screen, follow the main task from entry to completion. For a vocabulary app, that might mean choosing a language, opening a lesson, answering a question, and seeing progress. Write down what each screen receives, what someone can do, and where the next action goes.
 
-[Draft section to write and verify.]
+A short flow exposes missing decisions. Where does Back return? What happens when a lesson is already complete? Can someone leave and resume? Agreeing on these behaviours is more useful than matching a screenshot that only describes the happy path.
 
-## Agree on spacing, colour and type
+## Agree on a small set of shared decisions
 
-[Draft section to write and verify.]
+Identify the text styles, spacing, colours, corner shapes, and repeated elements the design actually uses. Give them names based on their purpose: primary action, supporting text, page spacing, and surface. Those names become a small vocabulary shared by the Figma file and the code.
 
-## Map Figma elements to components
+Avoid copying every measured number into a separate style. If several cards share the same padding, they should share a decision. If one card needs an exception, record why. Consistency becomes easier to maintain when the system describes intent instead of a collection of unrelated values.
 
-[Draft section to write and verify.]
+## Build components around behaviour
 
-## Review keyboard and platform behaviour
+A reusable button needs more than a blue rectangle. Define its label, press behaviour, disabled appearance, loading feedback, and accessibility name. A field needs a label, a value, an error message, and predictable keyboard behaviour.
 
-[Draft section to write and verify.]
+Begin with repeated patterns, then compose them into screens. Keep screen-specific data outside general components. This lets a team fix a repeated issue in one place while preserving the freedom to give different screens different priorities.
 
-## Compare the build and document trade-offs
+## Give imperfect states a design
 
-[Draft section to write and verify.]
+For every data-dependent area, ask what happens before the request, during the request, after success, and after failure. An empty state should explain what belongs there and offer a useful next action. An error should preserve work where possible and explain how to retry.
 
-## Internal links
+These are design decisions with direct implementation consequences. If the screen can load in parts, decide which parts can appear independently. If a request is repeated, decide whether the app keeps the previous content visible. A spinner alone does not answer either question.
 
-- [Related editorial preview](/thoughts/tiny-mobile-design-system)
-- [Related editorial preview](/thoughts/react-native-animation)
-- [Relevant service or case-study page](/services)
+## Review the app on a device
+
+Compare hierarchy and spacing, then go beyond the visual comparison. Open the keyboard, increase the text size, use a long label, rotate where supported, and try a smaller screen. Check safe areas, scrolling, focus, and whether the primary action remains reachable.
+
+A responsive implementation will not always preserve every absolute coordinate. Discuss those differences in terms of the task: can someone still understand the content and complete the action? Document intentional adaptations so later work does not accidentally reverse them.
+
+## Make the handoff a shared review
+
+Walk through the main journey together and keep a short decision log. Separate a bug from a deliberate platform adaptation and an unresolved product question. Give each issue a clear next action rather than collecting vague comments such as “make this feel better.”
+
+A practical review ends with an agreed build, a list of known issues, and the next priority. The value of Figma-to-code work is the connection between the original intention and the working experience, maintained through clear conversations and repeatable checks.
+
+## A checklist for your next screen
+
+- The main action and destination are defined.
+- Shared styles and repeated components are named.
+- Loading, empty, error, and success states are covered.
+- Keyboard, larger text, and smaller devices have been reviewed.
+- Intentional differences and remaining questions are recorded.
+
+## Further reading
+
+[React Native accessibility guidance](https://reactnative.dev/docs/accessibility) explains how to make native controls understandable to assistive technologies. For a related starting point, read [Build a tiny mobile design system](/thoughts/tiny-mobile-design-system).

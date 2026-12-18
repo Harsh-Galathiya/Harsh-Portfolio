@@ -1,44 +1,53 @@
 ---
 slug: "design-experience-and-code"
-title: "What two years of UI/UX design bring to code"
-description: "Preview a reflection on two years of UI/UX design and the move into React Native, from clearer screen states to more useful conversations about trade-offs."
-keyword: "UI/UX design and React Native"
-datePublished: null
+title: "What UI/UX design brings to React Native"
+description: "How a UI/UX design perspective shapes React Native development: hierarchy, screen states, component decisions, review conversations, and trade-offs."
+datePublished: "2026-12-17"
 category: "Design practice"
-readingTime: "[Reading time after editing]"
-status: "draft"
-mindset: "designer"
-searchIntent: "Understand a designer's approach to mobile development"
+readingTime: "4 min read"
+status: "published"
 ---
 
-Two years in UI/UX design have given me a way to look at a screen before thinking about its components. I ask what the person using it needs to notice, what they can do next, and what happens if that action does not work. React Native brings those questions into implementation. This planned reflection will connect that design perspective with the decisions involved in building mobile interfaces. I will add examples from verified work before publication, including the choices that held up, the ones that changed, and the questions I still need to test.
+My UI/UX design background shapes the questions I bring to a mobile screen. What should someone notice first? What can they do next? What happens if that action fails? React Native brings those questions into a working interface, where real content and device behaviour test the answers.
 
-## Start with the action a screen needs to support
+Design experience does not remove the need to learn engineering constraints. It gives me another way to reason about them. A layout decision is also a decision about hierarchy; a loading state is also a decision about confidence and waiting.
 
-[Draft section to write and verify.]
+## Start with the action the screen supports
 
-## Translate hierarchy into layout decisions
+Before dividing a design into components, describe the task in a sentence. A lesson screen helps someone understand and practise a word. A game’s home screen helps someone recognise their progress and start playing. That sentence gives the implementation a practical priority.
 
-[Draft section to write and verify.]
+When the screen becomes crowded, return to the task. Which elements support it directly? Which details can move into a secondary view? This is a more useful discussion than treating every element in the initial layout as equally important.
 
-## Give non-ideal states the same attention
+## Carry visual hierarchy into code
 
-[Draft section to write and verify.]
+Text size, spacing, grouping, and contrast guide attention. In code, those decisions become reusable styles and layout relationships. If two labels belong to one value, the component structure should help preserve that relationship as the content changes.
 
-## Discuss design constraints in code reviews
+A screenshot can hide fragile assumptions. Long names, larger text, and empty sections reveal them. I prefer to review those conditions early so a tidy implementation also remains understandable outside the ideal example.
 
-[Draft section to write and verify.]
+## Treat non-ideal states as product work
 
-## Add examples from verified project work
+Loading, empty, error, and success states should explain what is happening and what someone can do. An empty collection can invite the first saved item. A failed request can keep existing content visible and offer a retry. A completed task can explain the next useful step.
 
-[Draft section to write and verify.]
+These states connect design and development directly. The app needs to know which state it is in, and the interface needs to communicate it. Keeping that relationship explicit helps the team discuss both behaviour and presentation with the same vocabulary.
 
-## Identify questions to explore next
+## Make review conversations specific
 
-[Draft section to write and verify.]
+Instead of saying a screen “does not feel right,” identify the difference and its effect. The main action may be harder to notice. A long description may push the control below the fold. An error may leave someone unsure whether their input was saved.
 
-## Internal links
+A concrete observation lets the team choose a concrete fix. It also makes trade-offs clearer: a platform-native interaction may differ from an artboard while still serving the intended task. Document the reason so the same question does not return in every review.
 
-- [Related editorial preview](/thoughts/figma-to-react-native)
-- [Related editorial preview](/thoughts/portfolio-case-study-story)
-- [Relevant service or case-study page](/about)
+## Keep project claims tied to evidence
+
+The projects in this portfolio show different aspects of that connection. Vocabwise brings vocabulary lessons, native-language support, and progress screens together. Gunfire Grid applies clear visual rules to a tactical puzzle. Summit Smash uses a distinct visual identity alongside an offline fighting loop.
+
+Those are descriptions of the work, not evidence of a particular business outcome. Without measured learning, retention, or conversion data, I should not present a polished interface as proof of those results. A useful portfolio makes the contribution and the limits of the evidence visible together.
+
+## Keep learning across both roles
+
+Design judgement and implementation skill develop through different kinds of practice. I need to test assumptions with people, review layouts on devices, and keep improving the structure and behaviour of the code. Being involved in both roles makes the connection easier to see; it does not make every decision automatically correct.
+
+For a team, the practical benefit is a conversation that can follow an idea from the user’s task to the component and back again. That is the connection I aim to make clear in the work and in the way I collaborate.
+
+## Explore the work
+
+Read the [mobile app case studies](/work) to see the roles, decisions, and implementation details behind the projects. For the process itself, continue with [Figma to React Native](/thoughts/figma-to-react-native).

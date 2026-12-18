@@ -9,8 +9,11 @@ export default function AnimatedLogo({ active, size = 40 }: { active: boolean; s
   const animation = useRef<AnimationItem | null>(null);
   const activeRef = useRef(active);
   const [ready, setReady] = useState(false);
+  const [requested, setRequested] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(true);
   activeRef.current = active;
+
+  useEffect(() => { if (active) setRequested(true); }, [active]);
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -21,7 +24,7 @@ export default function AnimatedLogo({ active, size = 40 }: { active: boolean; s
   }, []);
 
   useEffect(() => {
-    if (reducedMotion) return;
+    if (reducedMotion || !requested) return;
     let disposed = false;
     let player: AnimationItem | undefined;
 
@@ -59,7 +62,7 @@ export default function AnimatedLogo({ active, size = 40 }: { active: boolean; s
       player?.destroy();
       setReady(false);
     };
-  }, [reducedMotion]);
+  }, [reducedMotion, requested]);
 
   useEffect(() => {
     if (!ready || reducedMotion) return;
@@ -69,7 +72,7 @@ export default function AnimatedLogo({ active, size = 40 }: { active: boolean; s
 
   return (
     <span aria-hidden="true" className="relative block shrink-0 overflow-hidden rounded-full" style={{ width: size, height: size }}>
-      <Image src="/mascot.png" alt="" width={size} height={size} priority unoptimized className="h-full w-full object-cover" />
+      <Image src="/mascot.png" alt="" width={size} height={size} priority sizes={`${size}px`} className="h-full w-full object-cover" />
       <span
         ref={container}
         className="pointer-events-none absolute inset-0 block"

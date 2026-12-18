@@ -3,6 +3,7 @@
 import { useState, useRef } from "react";
 import Link from "next/link";
 import SiteShell from "@/components/SiteShell";
+import { createIconZip, iconArtworkRect } from "@/lib/icon-export";
 
 // Default Bolt SVG data URL
 const DEFAULT_BOLT_SVG = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon points="56,6 20,56 46,56 42,94 80,44 52,44" fill="%23121212"/></svg>`;
@@ -12,8 +13,8 @@ type PlatformType = "ios" | "android" | "both";
 
 export default function AppIconStudioContent() {
   const [imageSrc, setImageSrc] = useState<string>(DEFAULT_BOLT_SVG);
-  const [fileName, setFileName] = useState("bolt-icon.png");
-  const [fileDetails, setFileDetails] = useState("1024 × 1024 · 218 KB");
+  const [fileName, setFileName] = useState("bolt-sample.svg");
+  const [fileDetails, setFileDetails] = useState("Built-in sample · SVG");
   const [platform, setPlatform] = useState<PlatformType>("both");
   const [padding, setPadding] = useState<number>(7);
   const [offsetX, setOffsetX] = useState<number>(0);
@@ -25,13 +26,14 @@ export default function AppIconStudioContent() {
   const [copied, setCopied] = useState<boolean>(false);
   const [downloading, setDownloading] = useState<boolean>(false);
   const [isDragging, setIsDragging] = useState<boolean>(false);
+  const [studioError, setStudioError] = useState("");
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleReset = () => {
     setImageSrc(DEFAULT_BOLT_SVG);
-    setFileName("bolt-icon.png");
-    setFileDetails("1024 × 1024 · 218 KB");
+    setFileName("bolt-sample.svg");
+    setFileDetails("Built-in sample · SVG");
     setPlatform("both");
     setPadding(7);
     setOffsetX(0);
@@ -40,21 +42,30 @@ export default function AppIconStudioContent() {
     setImageFit("contain");
     setActiveMask("squircle");
     setShowSafeZone(true);
+    setStudioError("");
+    if (fileInputRef.current) fileInputRef.current.value = "";
   };
 
   const processFile = (file: File) => {
-    setFileName(file.name);
+    setStudioError("");
+    if (!["image/png", "image/jpeg", "image/webp", "image/svg+xml"].includes(file.type) || file.size > 10 * 1024 * 1024) {
+      setStudioError("Choose a PNG, JPG, WebP or SVG image up to 10 MB.");
+      return;
+    }
     const sizeKb = Math.round(file.size / 1024);
     const reader = new FileReader();
     reader.onload = (event) => {
       const src = event.target?.result as string;
       const img = new Image();
       img.onload = () => {
+        setFileName(file.name);
         setFileDetails(`${img.width} × ${img.height} · ${sizeKb} KB`);
         setImageSrc(src);
       };
+      img.onerror = () => setStudioError("This image could not be opened. Try another image file.");
       img.src = src;
     };
+    reader.onerror = () => setStudioError("This file could not be read. Try choosing it again.");
     reader.readAsDataURL(file);
   };
 
@@ -73,68 +84,86 @@ export default function AppIconStudioContent() {
   const expoConfigString = JSON.stringify(
     {
       icon: "./assets/app-icon/icon.png",
-      ios: {
+      ...(platform !== "android" ? { ios: {
         icon: "./assets/app-icon/icon.png",
-      },
-      android: {
+      } } : {}),
+      ...(platform !== "ios" ? { android: {
         icon: "./assets/app-icon/android/ic_launcher.png",
         adaptiveIcon: {
           foregroundImage: "./assets/app-icon/android/ic_launcher_foreground.png",
           monochromeImage: "./assets/app-icon/android/ic_launcher_monochrome.png",
           backgroundColor: bgColor,
         },
-      },
+      } } : {}),
     },
     null,
     2
   );
 
-  const handleCopyConfig = () => {
-    navigator.clipboard.writeText(expoConfigString);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const handleCopyConfig = async () => {
+    try {
+      await navigator.clipboard.writeText(expoConfigString);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setStudioError("Clipboard access is unavailable. The Expo config is included in the ZIP download.");
+    }
   };
 
-  // Pure JavaScript Client-Side ZIP Generator
   const handleDownloadZip = async () => {
+    if (downloading) return;
+    setStudioError("");
+    if (!/^#[0-9a-f]{6}$/i.test(bgColor)) {
+      setStudioError("Use a six-digit background colour, such as #A8F56A.");
+      return;
+    }
     setDownloading(true);
-
     try {
-      // Render canvas image to blob
-      const canvas = document.createElement("canvas");
-      canvas.width = 1024;
-      canvas.height = 1024;
-      const ctx = canvas.getContext("2d");
-
-      if (ctx) {
-        ctx.fillStyle = bgColor;
-        ctx.fillRect(0, 0, 1024, 1024);
-
-        const img = new Image();
-        img.crossOrigin = "anonymous";
-        await new Promise((resolve) => {
-          img.onload = resolve;
-          img.src = imageSrc;
-        });
-
-        const padPixels = (padding / 100) * 1024;
-        const targetW = 1024 - padPixels * 2;
-        const targetH = 1024 - padPixels * 2;
-        const posX = padPixels + (offsetX / 100) * 1024;
-        const posY = padPixels + (offsetY / 100) * 1024;
-
-        ctx.drawImage(img, posX, posY, targetW, targetH);
-
-        const dataUrl = canvas.toDataURL("image/png");
-        const a = document.createElement("a");
-        a.href = dataUrl;
-        a.download = `app-icon-${activeMask}-1024.png`;
-        a.click();
+      const img = new Image();
+      await new Promise<void>((resolve, reject) => {
+        img.onload = () => resolve();
+        img.onerror = () => reject(new Error("Image could not be decoded"));
+        img.src = imageSrc;
+      });
+      const rect = iconArtworkRect(img.naturalWidth, img.naturalHeight, padding, offsetX, offsetY, imageFit);
+      const render = async (mode: "icon" | "foreground" | "monochrome") => {
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = 1024;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) throw new Error("Canvas unavailable");
+        if (mode === "icon") { ctx.fillStyle = bgColor; ctx.fillRect(0, 0, 1024, 1024); }
+        ctx.save();
+        const inset = 1024 * padding / 100;
+        ctx.beginPath();
+        ctx.rect(inset + 1024 * offsetX / 100, inset + 1024 * offsetY / 100, rect.area, rect.area);
+        ctx.clip();
+        ctx.drawImage(img, rect.x, rect.y, rect.width, rect.height);
+        ctx.restore();
+        if (mode === "monochrome") { ctx.globalCompositeOperation = "source-in"; ctx.fillStyle = "#000"; ctx.fillRect(0, 0, 1024, 1024); }
+        const blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("PNG export failed")), "image/png"));
+        return new Uint8Array(await blob.arrayBuffer());
+      };
+      const icon = await render("icon");
+      const files = [{ name: "assets/app-icon/icon.png", bytes: icon }];
+      if (platform !== "ios") {
+        files.push({ name: "assets/app-icon/android/ic_launcher.png", bytes: icon },
+          { name: "assets/app-icon/android/ic_launcher_foreground.png", bytes: await render("foreground") },
+          { name: "assets/app-icon/android/ic_launcher_monochrome.png", bytes: await render("monochrome") });
       }
-    } catch (e) {
-      console.error(e);
+      const encode = (text: string) => new TextEncoder().encode(text);
+      files.push({ name: "expo-icon-config.json", bytes: encode(expoConfigString) },
+        { name: "README.txt", bytes: encode("Copy the assets folder into your Expo project, then merge expo-icon-config.json into the expo section of app.json. All PNGs are 1024 x 1024 and are not pre-rounded. Android monochrome is derived from the source alpha: opaque artwork produces a solid shape. Review foreground placement, monochrome silhouette and launcher masks on a device before release. This export does not guarantee store approval.") },
+        { name: "manifest.json", bytes: encode(JSON.stringify({ platform, size: 1024, padding, offsetX, offsetY, imageFit, background: bgColor }, null, 2)) });
+      const url = URL.createObjectURL(createIconZip(files));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "app-icons.zip";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+    } catch {
+      setStudioError("The icon files could not be exported. Try another image or reset the workbench.");
     } finally {
-      setTimeout(() => setDownloading(false), 600);
+      setDownloading(false);
     }
   };
 
@@ -165,7 +194,7 @@ export default function AppIconStudioContent() {
             style={{ fontSize: "clamp(44px, 6.5vw, 88px)", lineHeight: "0.98", letterSpacing: "-0.035em" }}
           >
             One image in.{" "}
-            <span className="font-serif italic text-accent font-normal">Store-ready icons out.</span>
+            <span className="font-serif italic text-accent font-normal">Your app icon, shaped.</span>
           </h1>
           <p className="text-[19px] md:text-[21px] text-muted mt-6 max-w-xl font-normal leading-relaxed">
             Upload once, tune it, check it on real masks, then export your icon and Expo config.
@@ -189,11 +218,12 @@ export default function AppIconStudioContent() {
                 Reset
               </button>
               <button type="button" onClick={handleDownloadZip} disabled={downloading} className="min-h-11 px-6 py-2.5 rounded-full text-sm font-medium text-white bg-accent hover:opacity-90 disabled:opacity-60 transition-opacity">
-                {downloading ? "Exporting..." : "Download icon ↓"}
+                {downloading ? "Exporting..." : "Download icon ZIP ↓"}
               </button>
               <Link href="/contact" className="inline-flex items-center min-h-11 px-2 text-sm font-medium text-muted hover:text-accent transition-colors">Feedback →</Link>
             </div>
           </div>
+          {studioError && <p role="alert" className="mb-6 rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-800">{studioError}</p>}
           {/* 3-Column Studio Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start mb-8">
             {/* ─── Column 1: Controls (Source, Targets, Tune) ─── */}
@@ -212,6 +242,10 @@ export default function AppIconStudioContent() {
                 />
 
                 <div
+                  role="button"
+                  tabIndex={0}
+                  aria-label="Choose an icon image"
+                  onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); fileInputRef.current?.click(); } }}
                   onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
                   onDragLeave={() => setIsDragging(false)}
                   onDrop={handleDrop}
@@ -237,8 +271,8 @@ export default function AppIconStudioContent() {
                       {fileDetails}
                     </p>
                     <div className="flex gap-2 mt-1">
-                      <span className="font-mono text-[10px] text-emerald-600 font-semibold">Square ✓</span>
-                      <span className="font-mono text-[10px] text-emerald-600 font-semibold">Transparent ✓</span>
+                      <span className="font-mono text-[10px] text-muted">PNG · JPG · WebP · SVG</span>
+                      <span className="font-mono text-[10px] text-muted">Up to 10 MB</span>
                     </div>
                   </div>
                 </div>
@@ -269,7 +303,7 @@ export default function AppIconStudioContent() {
                   ))}
                 </div>
                 <p className="font-mono text-[11px] text-[#5E5E58]">
-                  Android style: Adaptive · Expo target
+                  Export: 1024px PNGs + Expo config in a ZIP
                 </p>
               </div>
 
@@ -283,11 +317,12 @@ export default function AppIconStudioContent() {
                 {/* Padding */}
                 <div>
                   <div className="flex justify-between items-center mb-1.5">
-                    <label className="font-mono text-xs text-[#5E5E58]">Artwork padding</label>
+                    <label htmlFor="icon-padding" className="font-mono text-xs text-[#5E5E58]">Artwork padding</label>
                     <span className="font-mono text-xs font-bold text-ink">{padding}%</span>
                   </div>
                   <input
                     type="range"
+                    id="icon-padding"
                     min="0"
                     max="25"
                     value={padding}
@@ -299,11 +334,12 @@ export default function AppIconStudioContent() {
                 {/* Horizontal */}
                 <div>
                   <div className="flex justify-between items-center mb-1.5">
-                    <label className="font-mono text-xs text-[#5E5E58]">Horizontal</label>
+                    <label htmlFor="icon-horizontal" className="font-mono text-xs text-[#5E5E58]">Horizontal</label>
                     <span className="font-mono text-xs font-bold text-ink">{offsetX}</span>
                   </div>
                   <input
                     type="range"
+                    id="icon-horizontal"
                     min="-20"
                     max="20"
                     value={offsetX}
@@ -315,11 +351,12 @@ export default function AppIconStudioContent() {
                 {/* Vertical */}
                 <div>
                   <div className="flex justify-between items-center mb-1.5">
-                    <label className="font-mono text-xs text-[#5E5E58]">Vertical</label>
+                    <label htmlFor="icon-vertical" className="font-mono text-xs text-[#5E5E58]">Vertical</label>
                     <span className="font-mono text-xs font-bold text-ink">{offsetY}</span>
                   </div>
                   <input
                     type="range"
+                    id="icon-vertical"
                     min="-20"
                     max="20"
                     value={offsetY}
@@ -340,6 +377,7 @@ export default function AppIconStudioContent() {
                     >
                       <input
                         type="color"
+                        aria-label="Choose icon background colour"
                         value={bgColor}
                         onChange={(e) => setBgColor(e.target.value)}
                         className="opacity-0 w-0 h-0"
@@ -347,6 +385,8 @@ export default function AppIconStudioContent() {
                     </label>
                     <input
                       type="text"
+                      aria-label="Background hex colour"
+                      maxLength={7}
                       value={bgColor}
                       onChange={(e) => setBgColor(e.target.value)}
                       className="flex-1 font-mono text-xs py-2 px-3 rounded-xl bg-[#F5F5F1] hairline-border text-ink uppercase outline-none focus:border-[#2B35FF]"
@@ -445,7 +485,7 @@ export default function AppIconStudioContent() {
                       className="w-full h-full flex items-center justify-center transition-all duration-150"
                       style={{
                         padding: `${padding}%`,
-                        transform: `translate(${offsetX}px, ${offsetY}px)`,
+                        transform: `translate(${offsetX}%, ${offsetY}%)`,
                       }}
                     >
                       <img
@@ -468,7 +508,7 @@ export default function AppIconStudioContent() {
 
                   {/* Bottom Legend */}
                   <p className="font-mono text-[11px] text-[#5E5E58] mt-6 text-center">
-                    After · Android {activeMask} · dashed ring = 66/108 dp safe zone.
+                    After · {activeMask === "ios" ? "iOS" : `Android ${activeMask}`} · dashed ring = approximate safe zone.
                   </p>
                 </div>
 
@@ -567,9 +607,7 @@ export default function AppIconStudioContent() {
                   </div>
                   {/* Badges */}
                   <div className="flex flex-wrap items-center gap-1.5 font-mono text-[10px] font-bold">
-                    <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">4 PASS</span>
-                    <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">1 WARNING</span>
-                    <span className="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800">0 BLOCKED</span>
+                    <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">PRE-RELEASE REVIEW</span>
                   </div>
                 </div>
 
@@ -578,10 +616,10 @@ export default function AppIconStudioContent() {
                   {/* 1 */}
                   <div className="flex items-start gap-2.5 pb-3 hairline-divider">
                     <span className="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">
-                      PASS
+                      EXPORT
                     </span>
                     <div>
-                      <p className="font-bold text-ink">iOS · 1024 × 1024</p>
+                      <p className="font-bold text-ink">Icon · 1024 × 1024</p>
                       <p className="text-[#5E5E58] text-[11px]">Opaque, full-bleed, no baked corners.</p>
                     </div>
                   </div>
@@ -594,7 +632,7 @@ export default function AppIconStudioContent() {
                     <div>
                       <p className="font-bold text-ink">Android safe zone</p>
                       <p className="text-[#5E5E58] text-[11px]">
-                        Foreground scaled to {100 - padding * 2}% to fit. Effective padding {padding}%, not 0%.
+                        Artwork box: {100 - padding * 2}%. Review important details inside the ring, especially with offsets or cover fit.
                       </p>
                     </div>
                   </div>
@@ -602,29 +640,29 @@ export default function AppIconStudioContent() {
                   {/* 3 */}
                   <div className="flex items-start gap-2.5 pb-3 hairline-divider">
                     <span className="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">
-                      PASS
+                      REVIEW
                     </span>
                     <div>
                       <p className="font-bold text-ink">Foreground layer</p>
-                      <p className="text-[#5E5E58] text-[11px]">Transparent, artwork inside safe zone.</p>
+                      <p className="text-[#5E5E58] text-[11px]">Source transparency is preserved. Check placement on a device.</p>
                     </div>
                   </div>
 
                   {/* 4 */}
                   <div className="flex items-start gap-2.5 pb-3 hairline-divider">
                     <span className="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">
-                      PASS
+                      REVIEW
                     </span>
                     <div>
                       <p className="font-bold text-ink">Monochrome</p>
-                      <p className="text-[#5E5E58] text-[11px]">Silhouette is usable from the alpha channel.</p>
+                      <p className="text-[#5E5E58] text-[11px]">Derived from source alpha. Opaque images produce a solid shape; use transparent artwork for a silhouette.</p>
                     </div>
                   </div>
 
                   {/* 5 */}
                   <div className="flex items-start gap-2.5 hairline-divider pt-2">
                     <span className="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">
-                      PASS
+                      EXPORT
                     </span>
                     <div>
                       <p className="font-bold text-ink">Expo paths</p>
@@ -648,16 +686,15 @@ export default function AppIconStudioContent() {
                 {/* File list */}
                 <div className="rounded-xl p-4 bg-[#F5F5F1] font-mono text-[11px] text-[#5E5E58] space-y-1 hairline-border">
                   <p className="text-ink font-semibold">icon.png · 1024²</p>
-                  <p className="text-ink font-semibold">ic_launcher.png · 1024²</p>
-                  <p>ic_launcher_foreground.png</p>
-                  <p>ic_launcher_monochrome.png</p>
-                  <p className="text-[#2B35FF] pt-1">+ previews, README, manifest</p>
+                  {platform !== "ios" && <><p className="text-ink font-semibold">android/ic_launcher.png · 1024²</p><p>android/ic_launcher_foreground.png</p><p>android/ic_launcher_monochrome.png</p></>}
+                  <p className="text-[#2B35FF] pt-1">+ Expo config, README, manifest</p>
                 </div>
 
                 {/* Export Buttons */}
                 <div className="space-y-2.5 pt-2">
                   <button
                     onClick={handleDownloadZip}
+                    disabled={downloading}
                     className="w-full py-3.5 rounded-full text-xs font-mono font-medium text-white transition-all hover:scale-[1.02] shadow-md flex items-center justify-center gap-2"
                     style={{ background: "#2B35FF" }}
                   >
@@ -695,29 +732,24 @@ export default function AppIconStudioContent() {
               <div>
                 <span className="mono-label text-xs block mb-4">What&apos;s in the ZIP</span>
                 <pre className="font-mono text-xs text-[#5E5E58] leading-relaxed overflow-x-auto mb-6">
-{`app-icon-studio-export/
-  README.md
-  manifest.json
-  expo.config.example.json
-  assets/app-icon/
-    icon.png
-    android/
-      ic_launcher.png
-      ic_launcher_foreground.png
-      ic_launcher_monochrome.png
-  previews/
-    ios-home-screen.png
-    android-circle.png
-    android-themed.png`}
+{`README.txt
+manifest.json
+expo-icon-config.json
+assets/app-icon/
+  icon.png${platform !== "ios" ? `
+  android/
+    ic_launcher.png
+    ic_launcher_foreground.png
+    ic_launcher_monochrome.png` : ""}`}
                 </pre>
               </div>
 
               <div className="pt-4 hairline-divider font-mono text-[11px] text-[#5E5E58] space-y-1.5">
                 <p className="flex items-center gap-2">
-                  <span className="text-emerald-600 font-bold">✓</span> Ready for App Store & Google Play
+                  <span className="text-accent font-bold">↗</span> PNG assets ready for your native build
                 </p>
                 <p className="flex items-center gap-2">
-                  <span className="text-emerald-600 font-bold">✓</span> Expo & EAS Build drop-in compatible
+                  <span className="text-accent font-bold">↗</span> Merge the config, then review on a device
                 </p>
               </div>
             </div>
@@ -726,20 +758,11 @@ export default function AppIconStudioContent() {
             <div className="lg:col-span-7 rounded-[28px] p-8 text-white flex flex-col justify-between" style={{ background: "#121212" }}>
               <div>
                 <span className="mono-label-dark text-xs block mb-4 text-[#A5A59E]">
-                  expo.config.example.json · merge, don&apos;t replace
+                  expo-icon-config.json · merge, don&apos;t replace
                 </span>
 
                 <pre className="font-mono text-xs text-[#D4D4CE] leading-relaxed overflow-x-auto p-4 rounded-xl bg-[#1A1A1A] hairline-border border-[#3A3A37]">
-{`"icon": "./assets/app-icon/icon.png",
-"ios": { "icon": "./assets/app-icon/icon.png" },
-"android": {
-  "icon": "./assets/app-icon/android/ic_launcher.png",
-  "adaptiveIcon": {
-    "foregroundImage": "./assets/app-icon/android/ic_launcher_foreground.png",
-    "monochromeImage": "./assets/app-icon/android/ic_launcher_monochrome.png",
-    "backgroundColor": "${bgColor}"
-  }
-}`}
+{expoConfigString}
                 </pre>
               </div>
 

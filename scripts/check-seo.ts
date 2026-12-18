@@ -1,16 +1,35 @@
 import fs from "node:fs";
 import path from "node:path";
 import ts from "typescript";
-import { seo, journal, siteUrl } from "../content/site";
+import { about, profile, seo, legalSeo, journal, cases, siteUrl } from "../content/site";
+import articleSources from "../content/journal.generated.json";
 
 const failures: string[] = [];
 const assert = (condition: boolean, message: string) => { if (!condition) failures.push(message); };
-const pages = [...Object.values(seo), ...journal.map(post => ({ path: `/thoughts/${post.slug}`, title: post.title, description: post.description }))];
+const pages = [...Object.values(seo), ...legalSeo, ...journal.filter(post => post.published).map(post => ({ path: `/thoughts/${post.slug}`, title: post.title, description: post.description }))];
 for (const page of pages) {
   assert(page.title.length <= 60, `${page.path}: title is ${page.title.length} characters (maximum 60)`);
   assert(page.description.length >= 120 && page.description.length <= 160, `${page.path}: description is ${page.description.length} characters (120–160 required)`);
 }
 assert(/^https?:\/\//.test(siteUrl), "Site URL must start with http:// or https://");
+try {
+  const origin = new URL(siteUrl);
+  assert(origin.origin === siteUrl && !origin.username && !origin.password, "Site URL must be an origin without a path, query, fragment or credentials");
+} catch { assert(false, "Site URL must be a valid URL"); }
+const resumeFile = path.join("public", profile.resume);
+assert(fs.existsSync(resumeFile) && fs.readFileSync(resumeFile).subarray(0, 5).toString() === "%PDF-", "Downloadable resume is missing or is not a PDF");
+for (const project of cases.filter(project => project.published)) {
+  assert(project.sections.length >= 5 && project.sections.every(section => section.body.length > 80), `${project.title}: incomplete case study`);
+  for (const asset of [project.icon, project.banner, ...(project.gallery || [])]) {
+    if (asset) assert(fs.existsSync(path.join("public", asset.src)), `${project.title}: missing image ${asset.src}`);
+  }
+}
+for (const post of journal.filter(post => post.published)) {
+  const source = fs.readFileSync(path.join("content/posts", `${post.slug}.mdx`), "utf8");
+  assert(articleSources[post.slug as keyof typeof articleSources] === source, `${post.slug}: bundled article is stale; run node scripts/generate-journal.cjs`);
+  assert(source.includes(`title: "${post.title}"`) && source.includes(`description: "${post.description}"`), `${post.slug}: article metadata differs from the central record`);
+  assert(source.split(/\s+/).length >= 500 && (source.match(/^## /gm) || []).length >= 6, `${post.slug}: article body is incomplete`);
+}
 function files(dir: string): string[] {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => entry.isDirectory() ? files(path.join(dir, entry.name)) : [path.join(dir, entry.name)]);
 }
@@ -31,13 +50,21 @@ if (process.argv.includes("--rendered")) {
     const file = path.join(".next/server/app", page.path === "/" ? "index.html" : `${page.path.slice(1)}.html`);
     assert(fs.existsSync(file), `${page.path}: missing built HTML`);
     if (!fs.existsSync(file)) continue;
-    const html = fs.readFileSync(file, "utf8").replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+    const rawHtml = fs.readFileSync(file, "utf8");
+    const html = rawHtml.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+    assert(!/(?:lorem ipsum|coming soon|\[Draft section|\[Project name|two years|2 years)/i.test(html), `${page.path}: unfinished copy or removed experience highlight remains`);
+    if (page.path === "/about") {
+      for (const job of about.experience) assert(html.includes(job.company), `/about: missing company ${job.company}`);
+      assert(html.includes(`href="${profile.resume}"`) && html.includes('download="Harsh_Galathiya_React_Native.pdf"'), "/about: resume view/download links missing");
+    }
     assert((html.match(/<h1\b/g) || []).length === 1, `${page.path}: requires exactly one rendered h1`);
     const title = decode(html.match(/<title>([\s\S]*?)<\/title>/)?.[1] || "");
     assert(title === page.title, `${page.path}: rendered title differs from content`);
     const description = decode(html.match(/<meta name="description" content="([^"]*)"/)?.[1] || "");
     assert(description === page.description, `${page.path}: rendered description differs from content`);
     assert(html.includes('rel="canonical"'), `${page.path}: canonical link missing`);
+    const canonical = decode(html.match(/<link[^>]*rel="canonical"[^>]*href="([^"]+)"/)?.[1] || "");
+    assert(canonical === `${siteUrl}${page.path === "/" ? "" : page.path}`, `${page.path}: canonical URL differs from the public page URL`);
     assert(html.includes('property="og:image"'), `${page.path}: social image missing`);
     assert(html.includes('name="twitter:card" content="summary_large_image"'), `${page.path}: Twitter card missing`);
     let level = 0;
@@ -49,8 +76,46 @@ if (process.argv.includes("--rendered")) {
     for (const image of html.matchAll(/<img\b[^>]*>/g)) assert(/\balt=/.test(image[0]), `${page.path}: rendered image lacks alt`);
     const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
     assert(new Set(ids).size === ids.length, `${page.path}: duplicate element IDs`);
-    if (page.path.startsWith("/thoughts/")) assert(html.includes('content="noindex, follow"'), `${page.path}: unfinished preview must be noindex`);
+    for (const script of rawHtml.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
+      try { JSON.parse(script[1]); } catch { assert(false, `${page.path}: invalid structured data JSON`); }
+    }
+    for (const anchor of html.matchAll(/<a\b[^>]*href="([^"]+)"/g)) {
+      const href = decode(anchor[1]);
+      if (!href.startsWith("/") && !href.startsWith("#")) continue;
+      const target = new URL(href, `${siteUrl}${page.path}`);
+      if (target.origin !== new URL(siteUrl).origin) continue;
+      const targetFile = path.join(".next/server/app", target.pathname === "/" ? "index.html" : `${target.pathname.slice(1)}.html`);
+      const publicFile = path.join("public", decodeURIComponent(target.pathname));
+      assert(fs.existsSync(targetFile) || fs.existsSync(publicFile), `${page.path}: broken internal link ${href}`);
+      if (target.hash && fs.existsSync(targetFile)) {
+        const targetHtml = fs.readFileSync(targetFile, "utf8").replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+        assert(targetHtml.includes(`id="${decodeURIComponent(target.hash.slice(1))}"`), `${page.path}: missing anchor ${href}`);
+      }
+    }
+    if (page.path.startsWith("/thoughts/")) {
+      const post = journal.find(item => `/thoughts/${item.slug}` === page.path)!;
+      assert(html.includes(`content="${post.published ? "index" : "noindex"}, follow"`), `${page.path}: article indexing differs from publication status`);
+      if (post.published) {
+        assert((html.match(/<h2\b/g) || []).length >= 6, `${page.path}: published article is missing full sections`);
+        assert(!html.includes("Draft section to write") && !html.includes("editorial preview"), `${page.path}: published article contains draft placeholders`);
+        const raw = fs.readFileSync(file, "utf8");
+        assert(raw.includes('"@type":"BlogPosting"'), `${page.path}: published article is missing BlogPosting data`);
+      }
+    }
+  }
+  const sitemapFile = path.join(".next/server/app", "sitemap.xml.body");
+  assert(fs.existsSync(sitemapFile), "Built sitemap is missing");
+  if (fs.existsSync(sitemapFile)) {
+    const sitemap = fs.readFileSync(sitemapFile, "utf8");
+    for (const page of pages) assert(sitemap.includes(`<loc>${siteUrl}${page.path === "/" ? "" : page.path}</loc>`), `${page.path}: missing from sitemap`);
+  }
+  const robotsFile = path.join(".next/server/app", "robots.txt.body");
+  assert(fs.existsSync(robotsFile), "Built robots.txt is missing");
+  if (fs.existsSync(robotsFile)) {
+    const robots = fs.readFileSync(robotsFile, "utf8");
+    assert(robots.includes("User-Agent: *") && robots.includes("Allow: /"), "Public crawler access is not enabled");
+    assert(robots.includes(`${siteUrl}/sitemap.xml`), "robots.txt is missing the sitemap URL");
   }
 }
 if (failures.length) { console.error(failures.join("\n")); process.exitCode = 1; }
-else console.log(`SEO checks passed: ${pages.length} pages, metadata lengths, image alt text${process.argv.includes("--rendered") ? ", rendered headings and social metadata" : ""}.`);
+else console.log(`SEO checks passed: ${pages.length} pages, metadata lengths, image alt text${process.argv.includes("--rendered") ? ", headings, social metadata, canonical URLs, internal links, structured data, sitemap and crawler access" : ""}.`);

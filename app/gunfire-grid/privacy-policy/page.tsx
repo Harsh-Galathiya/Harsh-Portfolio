@@ -1,13 +1,9 @@
-import type { Metadata } from "next";
+import { legalSeo } from "@/content/site";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import SiteShell from "@/components/SiteShell";
 
-export const metadata: Metadata = {
-  title: "Gunfire Grid Privacy Policy",
-  description: "Learn how Gunfire Grid stores local game data, downloads levels through Firebase, and handles support requests and privacy questions.",
-  alternates: { canonical: "/gunfire-grid/privacy-policy" },
-  robots: { index: true, follow: true },
-};
+export const metadata = pageMetadata(legalSeo[0]);
 
 export default function PrivacyPolicyPage() {
   return (

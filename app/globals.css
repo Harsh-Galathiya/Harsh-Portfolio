@@ -39,7 +39,15 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 ::selection {
@@ -104,7 +112,7 @@ html.lenis, html.lenis body { height: auto; }
 
 /* ─── Cursor ─── */
 @media (pointer: fine) {
-  body, a, button { cursor: none; }
+  html.has-custom-cursor body, html.has-custom-cursor a, html.has-custom-cursor button { cursor: none; }
 }
 
 /* ─── Marquee Animation ─── */
@@ -175,3 +183,6 @@ section[id], [id="hiring"] { scroll-margin-top: 100px; }
     animation-iteration-count: 1 !important;
   }
 }
+/* Keep navigation usable on short phones and leave native pointers available until enhanced. */
+.mobile-nav-panel { padding-top: 108px; padding-bottom: 40px; }
+@media (prefers-reduced-motion: reduce) { body, a, button { cursor: auto; } }

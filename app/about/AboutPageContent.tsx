@@ -2,10 +2,14 @@
 import { labels } from "@/content/site";
 
 
-import { about, pages, ui } from "@/content/site";
+import { about, cases, pages, profile, ui } from "@/content/site";
 import { Highlight } from "@/components/Copy";
 import SiteShell from "@/components/SiteShell";
 import ClosingCTABand from "@/components/home/HomeCTA";
+import Image from "next/image";
+import Link from "next/link";
+import { FadeUp } from "@/components/Reveal";
+import styles from "./About.module.css";
 
 const storyChapters = about.chapters;
 
@@ -33,21 +37,40 @@ export default function AboutPageContent() {
               <p className="text-[19px] md:text-[21px] text-[#5E5E58] mt-8 max-w-2xl leading-relaxed font-normal">{pages.about.body}</p>
             </div>
 
-            {/* Photo Placeholder matching spec: Accent tint #DDE0FF */}
+            {/* Illustrated profile */}
             <div className="lg:col-span-4 flex justify-center">
               <div
                 className="w-full max-w-[320px] aspect-[4/5] rounded-[28px] p-8 flex flex-col justify-between hairline-border"
                 style={{ background: "#DDE0FF" }}
               >
-                <span className="mono-label text-xs text-[#2B35FF]">{about.photoLabel}</span>
-                <div className="w-20 h-20 rounded-full bg-[#2B35FF]/20 mx-auto my-auto flex items-center justify-center text-3xl font-bold text-[#2B35FF]">
-                  H
-                </div>
-                <p className="font-mono text-xs text-[#5E5E58] text-center">
-                  {about.photoAlt}
-                </p>
+                <span className="mono-label text-xs text-[#2B35FF]">React Native × UI/UX</span>
+                <Image src="/mascot.png" alt={about.photoAlt} width={240} height={240} className="w-full aspect-square rounded-full my-6" />
+                <p className="font-mono text-xs text-[#5E5E58] text-center">{about.photoLabel}</p>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="experience" aria-labelledby="experience-title" className={styles.experience}>
+        <div className={styles.inner}>
+          <header className={styles.experienceHeader}>
+            <div><p className="mono-label">The experience behind the work</p><h2 id="experience-title"><Highlight text="From the first wireframe to *the working app.*" /></h2></div>
+            <p>UI/UX design is where I started. React Native development is my focus today. Here’s the company and client work that connects the two.</p>
+          </header>
+          <ol className={styles.timeline}>
+            {about.experience.map((job) => <li key={job.company} className={styles.timelineItem}>
+              <div className={styles.period}><span className={styles.jobType}>{job.type}</span><p><time dateTime={job.start}>{job.dates.split(" — ")[0]}</time><span aria-hidden="true"> — </span><span className="sr-only"> to </span>{job.end ? <time dateTime={job.end}>{job.dates.split(" — ")[1]}</time> : "Present"}</p><span>{job.location}</span></div>
+              <FadeUp className={styles.job}><h3>{job.role}</h3><p className={styles.company}>{job.company}</p><p className={styles.summary}>{job.summary}</p><ul>{job.highlights.map(point => <li key={point}>{point}</li>)}</ul></FadeUp>
+            </li>)}
+          </ol>
+          <div className={styles.workContext}>
+            <div><p className="mono-label">Selected apps & games</p><h3>{cases.filter(project => project.published).length} projects. Different challenges.</h3><p>Vocabwise and Summit Smash are React Native projects; Gunfire Grid is an Android game. Each case study explains its stack, my role and what was delivered.</p><Link href="/work">Explore the projects <span aria-hidden="true">↗</span></Link></div>
+            <div><p className="mono-label">Company & client work</p><h3>Built around real requirements.</h3><p>Alongside the selected projects, my experience includes React Native feature delivery with clients and teams, plus freelance website and dashboard design. The roles above explain that work separately.</p></div>
+          </div>
+          <div id="resume" className={styles.resume}>
+            <div><p className="mono-label">Keep the details</p><h3>My experience, in one place.</h3><p>The full résumé, ready to view or download as a PDF.</p></div>
+            <div className={styles.resumeActions}><a className={styles.download} href={profile.resume} download="Harsh_Galathiya_React_Native.pdf">Download my résumé <span aria-hidden="true">↓</span></a><a className={styles.view} href={profile.resume} target="_blank" rel="noopener noreferrer">View résumé <span aria-hidden="true">↗</span><span className="sr-only"> (PDF, opens in a new tab)</span></a></div>
           </div>
         </div>
       </section>

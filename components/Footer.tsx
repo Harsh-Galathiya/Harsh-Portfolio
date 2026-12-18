@@ -3,6 +3,7 @@ import { labels } from "@/content/site";
 
 import Link from "next/link";
 import { useState } from "react";
+import { scrollToSection } from "./SmoothScroll";
 import { profile, footer, navigation } from "@/content/site";
 import Image from "next/image";
 import { Highlight } from "@/components/Copy";
@@ -16,7 +17,7 @@ export default function Footer() {
   const lines = footer.lines;
   const descriptions = navigation.map(link => link.hint);
   return (
-    <footer className={styles.footer} aria-label="Site footer">
+    <footer id="site-footer" className={styles.footer} aria-label="Site footer">
       <div className={styles.container}>
         <div className={styles.intro}>
           <div>
@@ -42,7 +43,7 @@ export default function Footer() {
             </AnimatePresence>
             <div className={styles.mascotColumn}>
               <button type="button" className={styles.mascot} onClick={() => setBubble((current) => (current + 1) % lines.length)} aria-label={footer.mascotLabel} aria-describedby="footer-mascot-message">
-                <Image src="/mascot.png" alt="" width={180} height={180} unoptimized className="object-cover" />
+                <Image src="/mascot.png" alt="" width={180} height={180} sizes="164px" className="object-cover" />
               </button>
               <span className={styles.label}>{footer.tap}</span>
             </div>
@@ -69,13 +70,13 @@ export default function Footer() {
         </div>
         <div className={styles.strip} aria-hidden="true">
           <div className={`marquee-track ${styles.track}`}>
-            {[0, 1, 2].map((copy) => <div key={copy} className={styles.wordGroup}>{["UI/UX", "React Native", "Storytelling", "Something different"].map((word) => <span key={word} className={styles.word}>{word}<i /></span>)}</div>)}
+            {[0, 1, 2].map((copy) => <div key={copy} className={styles.wordGroup}>{["React Native", "UI/UX", "Thoughtful details", "Something different"].map((word) => <span key={word} className={styles.word}>{word}<i /></span>)}</div>)}
           </div>
         </div>
         <div className={styles.bottom}>
           <p>© {new Date().getFullYear()} {profile.name}. {footer.copyright}</p>
           <p className={styles.signoff}>{footer.closing}</p>
-          <button type="button" className={styles.backToTop} onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })}>{footer.back} <span aria-hidden="true">↑</span></button>
+          <button type="button" className={styles.backToTop} onClick={() => { const target = document.getElementById("main-content"); if (target) scrollToSection(target, window.matchMedia("(prefers-reduced-motion: reduce)").matches); }}>{footer.back} <span aria-hidden="true">↑</span></button>
         </div>
       </div>
     </footer>

@@ -1,6 +1,6 @@
 import ServicesPageContent from "./ServicesPageContent";
 import { seo } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
-import { BreadcrumbsJsonLd } from "@/components/JsonLd";
+import { BreadcrumbsJsonLd, ServicesJsonLd } from "@/components/JsonLd";
 export const metadata = pageMetadata(seo.services);
-export default function Page() { return <><BreadcrumbsJsonLd name={seo.services.title.split(" | ")[0]} path={seo.services.path} /><ServicesPageContent /></>; }
+export default function Page() { return <><BreadcrumbsJsonLd name={seo.services.title.split(" | ")[0]} path={seo.services.path} /><ServicesJsonLd /><ServicesPageContent /></>; }

@@ -22,10 +22,10 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["'Bricolage Grotesque'", "system-ui", "-apple-system", "sans-serif"],
-        heading: ["'Bricolage Grotesque'", "sans-serif"],
-        serif: ["'Instrument Serif'", "Georgia", "serif"],
-        mono: ["'DM Mono'", "monospace"],
+        sans: ["var(--font-sans)", "system-ui", "-apple-system", "sans-serif"],
+        heading: ["var(--font-sans)", "sans-serif"],
+        serif: ["var(--font-serif)", "Georgia", "serif"],
+        mono: ["var(--font-mono)", "monospace"],
       },
       borderRadius: {
         card: "28px",

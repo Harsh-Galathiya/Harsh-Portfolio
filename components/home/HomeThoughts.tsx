@@ -5,7 +5,7 @@ import { journal, home, ui } from "@/content/site";
 import { Highlight } from "@/components/Copy";
 import Link from "next/link";
 
-const journalPosts = journal.map((p, i) => ({ ...p, num: `0${i + 1}`, desc: p.description, readTime: ui.planned, href: `/thoughts/${p.slug}` })).slice(0, 3);
+const journalPosts = journal.map((p, i) => ({ ...p, num: `0${i + 1}`, desc: p.description, readTime: p.readingTime, href: `/thoughts/${p.slug}` })).slice(0, 3);
 
 export default function JournalTeaser() {
   return (

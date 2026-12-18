@@ -1,55 +1,18 @@
-"use client";
-
-
-import { stories, home } from "@/content/site";
+import { home } from "@/content/site";
 import { Highlight } from "@/components/Copy";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import styles from "./HomeIntro.module.css";
 
+const paths = [
+  { label: "01 / I have an idea", mark: "✳", title: "Let’s find its shape.", body: "You know the problem. I help define the flow, design the experience, and build the app.", cta: "Tell me your idea ↗", href: "/contact" },
+  { label: "02 / I have a design", mark: "⌘", title: "Let’s bring it to life.", body: "Bring your Figma. I turn the screens and interactions into a working React Native app.", cta: "Explore design to code ↗", href: "/services" },
+  { label: "03 / I’m building a team", mark: "↗", title: "Let’s see the fit.", body: "Need a designer who understands the build? Explore my experience, skills, and approach.", cta: "View hiring quick facts ↗", href: "#hiring" },
+];
 export default function WhichStory() {
-  return (
-    <section aria-labelledby="homeabout-section-1" className="py-20 md:py-28 px-6 md:px-12 hairline-divider" style={{ background: "#F5F5F1" }}>
-      <div className="mx-auto max-w-[1296px]">
-        {/* Section Header */}
-        <div className="mb-14">
-          <p className="mono-label mb-3">{home.stories.eyebrow}</p>
-          <h2 id="homeabout-section-1"
-            className="font-medium tracking-tightest text-ink"
-            style={{
-              fontSize: "clamp(34px, 5vw, 64px)",
-              lineHeight: "1.02",
-              letterSpacing: "-0.03em",
-            }}
-          >{<Highlight text={home.stories.heading} />}</h2>
-        </div>
-
-        <p className="text-muted max-w-2xl mb-10">{home.stories.body}</p>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {stories.map((s) => (
-            <div
-              key={s.mono}
-              className="group rounded-[28px] p-8 md:p-9 bg-white hairline-border flex flex-col justify-between transition-all duration-300 hover:border-[#2B35FF] hover:-translate-y-1 hover:shadow-lg"
-            >
-              <div>
-                <span className="mono-label block mb-6">{s.mono}</span>
-                <h3 className="text-[22px] md:text-[24px] font-medium text-ink tracking-tight leading-snug mb-4">
-                  {s.headline}
-                </h3>
-                <p className="text-[16px] text-[#5E5E58] leading-relaxed mb-8">
-                  {s.desc}
-                </p>
-              </div>
-
-              <Link
-                href={s.href}
-                className="text-[14px] font-mono font-medium text-[#2B35FF] group-hover:underline inline-flex items-center gap-1"
-              >
-                {s.linkText}
-              </Link>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
+  return <section id="choose-your-path" aria-labelledby="homeabout-section-1" className={styles.paths}>
+    <div className={styles.inner}>
+      <header className={styles.pathHeader}><div><p className="mono-label">{home.stories.eyebrow}</p><h2 id="homeabout-section-1"><Highlight text="Where do *we start?*" /></h2></div><p>An idea, a Figma file, or a place on your team. There’s a way to start from each.</p></header>
+      <div className={styles.pathGrid}>{paths.map(path => <Link key={path.label} href={path.href} className={styles.path}><div className={styles.pathTop}><span>{path.label}</span><span aria-hidden="true">{path.mark}</span></div><h3>{path.title}</h3><p>{path.body}</p><span className={styles.pathCta}>{path.cta}</span></Link>)}</div>
+    </div>
+  </section>;
 }

@@ -1,44 +1,61 @@
 ---
 slug: "tiny-mobile-design-system"
 title: "Build a tiny mobile design system before screen one"
-description: "Plan a small mobile design system with shared colour, type, spacing and states. Preview a Figma to React Native approach that leaves room for change."
-keyword: "mobile design system"
-datePublished: null
+description: "Create a small mobile design system that connects Figma and React Native through shared colours, typography, spacing, components, and app states."
+datePublished: "2026-12-17"
 category: "Design systems"
-readingTime: "[Reading time after editing]"
-status: "draft"
-mindset: "designer"
-searchIntent: "Start a small system shared by design and development"
+readingTime: "4 min read"
+status: "published"
 ---
 
-A small app does not need a library of every component it might use someday. It does need a few decisions that screens can share: how text is arranged, which colour signals an action, how spacing works, and what feedback looks like. A tiny mobile design system makes those decisions easier to find and discuss. This guide will explore a starting set in Figma and how it can connect to React Native components. It will also ask when to add a pattern, when to keep an exception, and how to make changes visible to the team.
+A small app does not need a library of every component it might use someday. It does need a few decisions that screens can share. How is text organised? Which colour identifies an action? What does an error look like? How much space belongs between related elements?
 
-## Define the smallest useful set of decisions
+A tiny design system makes those decisions easy to find, discuss, and change. Its value is practical: it reduces repeated choices while helping the interface explain itself consistently.
 
-[Draft section to write and verify.]
+## Start with roles, not a huge library
 
-## Choose semantic colours and text styles
+Choose a small set of colour roles such as page background, surface, primary text, supporting text, action, and error. A role explains where a colour belongs. A raw colour name only explains what the colour looks like.
 
-[Draft section to write and verify.]
+Keep the first set limited to what the product currently needs. If you have no warning state, do not design an elaborate warning component to fill a catalogue. Add it when there is a real behaviour to support and a clear way to distinguish it from other feedback.
 
-## Agree on spacing and component states
+## Give typography a clear hierarchy
 
-[Draft section to write and verify.]
+Define styles for the page title, section heading, body, label, and supporting text. Review them together with realistic content. A title that works for two short words may wrap awkwardly when a translated phrase or longer product name appears.
 
-## Connect Figma elements to React Native
+Use weight and size deliberately. If every heading is extra bold and every label is uppercase, the page has little room to express priority. A small, repeatable hierarchy makes the main action and supporting explanation easier to scan.
 
-[Draft section to write and verify.]
+## Choose spacing that expresses relationships
 
-## Document exceptions with their reasons
+Use a short spacing scale rather than inventing a new gap for each screen. The important decision is the relationship: a label belongs near its field, while a new section needs more separation. Repeated spacing helps people recognise those groups.
 
-[Draft section to write and verify.]
+Do not make the scale an excuse to ignore content. A dense list, an introductory screen, and a form have different needs. The system should make those differences intentional, with exceptions documented when they solve a real problem.
 
-## Grow the system when patterns repeat
+## Define components as stateful patterns
 
-[Draft section to write and verify.]
+Start with patterns that already repeat: buttons, fields, cards, list rows, and navigation. For each, describe the default, focused, pressed, disabled, loading, and error states that apply. Include the accessible name and the way the component responds to larger text.
 
-## Internal links
+For a button, consistency includes the action label and the feedback after pressing it. For a field, consistency includes where the error appears and whether the previous value survives validation. A component library that only contains ideal screenshots leaves its hardest decisions for development.
 
-- [Related editorial preview](/thoughts/figma-to-react-native)
-- [Related editorial preview](/thoughts/design-experience-and-code)
-- [Relevant service or case-study page](/services)
+## Connect the design to the implementation
+
+Give shared decisions recognisable names in Figma and code. When a developer sees a primary-action style, they should be able to locate the equivalent design decision. Avoid suggesting a connection that is not maintained: a token table is only useful if the actual components use it.
+
+Review an ordinary screen after a shared style changes. Does the new text size break a row? Does a spacing adjustment change scrolling? A small system can be checked through a few representative screens rather than a large demonstration page unrelated to the product.
+
+## Grow when a pattern earns its place
+
+When the same interaction appears again, ask whether it should become a shared component or whether the contexts are genuinely different. Prematurely generalising a one-off screen can create more configuration than clarity.
+
+Keep a short note for each exception: what differs, why it differs, and when to revisit it. The aim is to keep shared decisions visible while leaving room for the product to learn.
+
+## Your first useful system
+
+- Semantic colours and a readable type hierarchy.
+- A short spacing scale with clear grouping rules.
+- Repeated components and their real states.
+- Accessibility and larger-text checks.
+- Shared names and a record of exceptions.
+
+## Further reading
+
+Use [WCAG’s contrast guidance](https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum) when reviewing text and backgrounds. Continue with [Figma to React Native](/thoughts/figma-to-react-native) to connect those decisions to a working app.

@@ -18,8 +18,9 @@ export default function Cursor() {
 
   useEffect(() => {
     const mq = window.matchMedia("(pointer: fine)");
-    if (!mq.matches) return;
+    if (!mq.matches || reducedMotion) return;
     setVisible(true);
+    document.documentElement.classList.add("has-custom-cursor");
 
     let lastHover = false;
     const move = (e: MouseEvent) => {
@@ -46,10 +47,11 @@ export default function Cursor() {
     window.addEventListener("mouseover", over, { passive: true });
 
     return () => {
+      document.documentElement.classList.remove("has-custom-cursor");
       window.removeEventListener("mousemove", move);
       window.removeEventListener("mouseover", over);
     };
-  }, [rawX, rawY]);
+  }, [rawX, rawY, reducedMotion]);
 
   if (!visible || reducedMotion) return null;
 

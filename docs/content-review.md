@@ -1,378 +1,250 @@
-# Page copy and metadata review
+# Published content review
 
-Central source: content/site.ts. Asterisks mark the italic highlight. The existing page layout and section order are retained.
+Generated from the current central copy. Full article bodies are in content/posts/*.mdx; component-specific presentation copy also lives in app/ and components/.
 
-## home — /
+## Profile
 
-Title: Harsh Galathiya | UI/UX Designer & React Native Developer
+Harsh Galathiya — React Native Developer & UI/UX Designer
 
-Description: Meet Harsh Galathiya, a UI/UX designer and React Native developer in Gujarat, India. Explore mobile app design, Figma to code, and ways to work together.
+I'm Harsh, a React Native developer and UI/UX designer in Gujarat, India. My design background shapes the apps I build today.
 
-UI/UX designer. React Native developer.
+## Main pages
 
-I design apps people remember, then build them to feel right.
+### /
 
-I'm Harsh Galathiya, a UI/UX designer with 2 years of design experience and a React Native developer. I shape mobile experiences in Figma and build for iOS and Android with Expo.
+Harsh Galathiya | React Native Developer & UI/UX Designer
 
-## work — /work
+Harsh Galathiya is a React Native developer and UI/UX designer in Gujarat, India. Explore iOS and Android apps, Expo development, and Figma to code.
 
-Title: Mobile App Case Studies | Harsh Galathiya
 
-Description: See how mobile app case studies connect a user problem, Figma design decisions and React Native build notes. Explore the template and discuss your app.
+
+### /work
+
+Mobile App Case Studies | Harsh Galathiya
+
+Explore Vocabwise, Gunfire Grid, and Summit Smash: mobile apps and games built with React Native, Expo, and Android. See the UX decisions and visual assets.
 
 Mobile app case studies, told as *stories.*
 
-A useful mobile app case study explains the people, the decisions and the build. These three templates are ready for real project details; they are not completed client work.
+Explore three mobile apps and games—Vocabwise, Gunfire Grid, and Summit Smash: Leader Fight—covering the UX decisions, technical build, and visual assets.
 
-## about — /about
+### /about
 
-Title: UI/UX Designer in Gujarat | About Harsh Galathiya
+React Native Developer | About Harsh Galathiya
 
-Description: Meet Harsh Galathiya, a UI/UX designer with 2 years of design experience and a React Native developer in Gujarat. Read about my approach to mobile apps.
+Meet Harsh Galathiya, a React Native developer and UI/UX designer in Gujarat. Explore my company experience, selected mobile apps, design background and resume.
 
-A UI/UX designer in Gujarat who *builds apps.*
+Built on design. *Building with React Native.*
 
-I'm Harsh Galathiya, a UI/UX designer with 2 years of design experience and a React Native developer in Gujarat, India. I use Figma, React Native and Expo to connect how a mobile app looks with how it works.
+I'm Harsh Galathiya, a React Native developer at Globalia Soft LLP and a UI/UX designer in Gujarat, India. I started in interface design and now bring that same attention to the mobile apps I build, from Figma screens to working features.
 
-## journal — /thoughts
+### /thoughts
 
-Title: UI/UX & React Native Journal | Harsh Galathiya
+UI/UX & React Native Journal | Harsh Galathiya
 
-Description: Explore upcoming writing on mobile UI/UX, Figma to React Native, animation and small design systems. Preview the topics and suggest a question to cover.
+Read practical articles on mobile UI/UX, Figma to React Native, purposeful animation, and small design systems by designer and developer Harsh Galathiya.
 
 UI/UX and React Native, *one detail at a time.*
 
-A journal about mobile app UI design and the work between Figma and React Native. Full articles are in progress. Preview the planned topics below, or send a question you'd like me to explore.
+Practical articles on mobile UX, Figma to React Native, purposeful animation, and the decisions that connect design and development.
 
-## contact — /contact
+### /contact
 
-Title: Contact a React Native Developer | Harsh Galathiya
+Contact a React Native Developer | Harsh Galathiya
 
-Description: Need a UI/UX designer and React Native developer for your mobile app or team? Contact Harsh Galathiya in Gujarat to discuss your goals, scope and next step.
+Need a UI/UX designer and React Native developer for your mobile app or team? Contact Harsh Galathiya in Gujarat to discuss your goals, scope and next step.
 
-Talk to a React Native developer about your *next chapter.*
+Your next app starts with *hello.*
 
-Need a UI/UX designer and React Native developer for an app or a team role? Tell me who you're building for, what you need, and any dates you're working towards. Let's find a useful next step.
+Need a React Native developer or UI/UX designer? Share your app idea, existing Figma, or team role, plus the timing you have in mind.
 
-## services — /services
+### /services
 
-Title: React Native & UI/UX Services | Harsh Galathiya
+React Native & UI/UX Services | Harsh Galathiya
 
-Description: Plan your mobile app with UI/UX design, React Native development and Figma to code support. Explore the services and discuss a scope that fits your goals.
+Plan your mobile app with UI/UX design, React Native development and Figma to code support. Explore the services and discuss a scope that fits your goals.
 
 React Native development services, with *design in mind.*
 
 Make your app easier to use and keep its design connected to the build. Explore mobile UI/UX design, React Native development and Figma to React Native support, then discuss a scope that fits your project.
 
-## studio — /app-icon-studio
+### /app-icon-studio
 
-Title: App Icon Generator for iOS, Android & Expo
+App Icon Generator for iOS, Android & Expo
 
-Description: Create iOS and Android app icon assets and Expo configuration from one image in your browser. Preview the shapes, choose a background and download your files.
+Create iOS and Android app icon assets and Expo configuration from one image in your browser. Preview the shapes, choose a background and download your files.
 
-Browser app-icon tool: existing functional copy retained.
 
-## Home sections
 
-### hero
+## Experience
 
-UI/UX design · React Native · Gujarat, India
+### Globalia Soft LLP
 
-UI/UX designer. React Native developer.
+React Native Developer · Sept 2025 — Present · Surat
 
-I'm Harsh Galathiya, a UI/UX designer with 2 years of design experience and a React Native developer. I shape mobile experiences in Figma and build for iOS and Android with Expo.
+Building React Native apps with APIs, state management and reusable components, while keeping the interface fast and consistent across devices.
 
-CTA: See selected work → /work
+- Develop features with clients and teams around project requirements.
+- Improve performance, animation and UI across devices.
+- Fix bugs, refactor code, and test updates to improve app quality.
 
-### stories
+### MGPS LTD
 
-01 · Choose your path
+UI/UX Designer & App Developer · May 2024 — Mar 2025 · Ahmedabad
 
-Which story are *you* in?
+Designed mobile app interfaces and user flows around business goals, working closely with developers to carry the design into implementation.
 
-A new app, a growing team, or a product that needs a clearer direction.
+- Created clear flows for mobile interactions and engagement.
+- Collaborated with developers to keep implementation aligned with the design.
 
+### Freelance
 
+UI/UX Designer · Jan 2024 — Apr 2024 · Ahmedabad
 
-### workflow
+Created website and dashboard designs for clients, connecting their goals with the needs of the people using each product.
 
-02 · How I work
+- Aligned designs with client goals and user expectations.
+- Delivered visual and functional designs tailored to each project.
 
-One app. *Four chapters.*
+### QFONAPP LTD
 
-Explore the steps from understanding the problem to planning a release. Scope and timing are agreed together.
+Assistant UI/UX Designer · Jul 2023 — Dec 2023 · Ahmedabad
 
+Designed interfaces for mobile apps, websites and dashboards, and contributed to game design projects.
 
+- Managed design tasks across platforms with a consistent, user-focused approach.
+- Nominated twice for Employee of the Month.
 
-### work
+### Felix-IT Systems
 
-03 · Work
+UI/UX Design Intern · Feb 2023 — Jul 2023 · Ahmedabad
 
-Mobile apps, told as *stories.*
+Built a foundation in wireframing, prototyping and design systems through practical projects and case studies.
 
-Real work needs a real story. These templates show how I document the problem, design decisions and build; project details are still to be added.
+- Applied UI/UX principles to hands-on design work.
 
-CTA: Explore the case-study templates → → /work
+Résumé: /resume/Harsh_Galathiya_React_Native.pdf
 
-### services
+## Selected projects
 
-04 · Capabilities
+### Vocabwise
 
-Design it. *Build it.*
+Vocabwise helps English learners understand new words, practice using them in context, and revisit them over time.
 
-Make the next step clear for people using your app. Keep the design and implementation connected as it grows.
+Stack: Expo, React Native, TypeScript, Expo Router, NativeWind
 
-CTA: Explore mobile app services → → /services
+Status: Ongoing
 
-### hiring
+#### Problem
 
-05 · For hiring teams
+Recognizing a word doesn’t always mean you know how to use it. Learners need a clear meaning, a natural example, and a way to practice and return to words later. Explanations should also work for people with different English levels and native languages.
 
-A designer who *builds apps.*
+#### Process and decisions
 
-Two roles, one view of the product. Here are the facts to help you assess a fit, with availability still to confirm.
+The learning flow introduces a word, explains its meaning and use, then gives the learner a chance to check their understanding. Home guides learners toward a next lesson or relevant review. Explore and saved-word practice let them browse and revisit vocabulary. Native-language support helps make explanations more accessible.
 
-CTA: Discuss a role → /contact
+#### Build notes
 
-### journal
+Vocabwise is a mobile-first app built with Expo and React Native. It includes onboarding, vocabulary lessons, answer feedback, word collections, review flows, and local learning progress. The design uses a fixed indigo identity, with Pip the fox as a supporting learning companion.
 
-06 · Journal
+#### Result
 
-Notes on *design and code.*
+The project includes connected onboarding and learning screens, four main app tabs, and local progress storage. The product is still in development; there are no verified learner outcomes or measured learning results to report yet.
 
-Writing in progress on mobile UX and React Native. These are planned topics, with full articles to follow.
+#### What I’d do differently
 
-CTA: Preview the journal → → /thoughts
+I’d validate the lesson flow with English learners earlier, especially whether the definitions, examples, and native-language support make each word easier to understand and remember.
 
-### closing
+### Gunfire Grid
 
-Your next chapter
+Gunfire Grid is an Android tactical grid-puzzle game where players read enemy firing lanes, use cover, and clear levels within par.
 
-Got an app idea? Let's write its *first chapter.*
+Stack: Android, Firebase Cloud Firestore, Local device storage
 
-Tell me who the app is for and what they need to do. We can discuss the design, the build, and a sensible place to begin.
+Status: Released
 
-CTA: Start a conversation → /contact
+#### Problem
 
-## Audience paths
+Turn-based tactical games on phones quickly feel unreadable if enemy sightlines and move limits take too many taps to parse. Players need to see every threat lane at a glance, plan around cover, and recover cleanly from a misstep.
 
-### 01 · For clients
+#### Process and decisions
 
-Take your app idea to a clear next step.
+Built around a high-contrast graph-paper grid where dotted red lanes clearly telegraph enemy gunfire before each move. Supporting tools—Undo, Hint, and Skip—keep puzzles approachable, while par targets, 3-star ratings, chapter maps, and a 7-day reward loop encourage replayability.
 
-Start with the people using your app and the problem to solve. Connect Figma design and React Native development in one conversation.
+#### Build notes
 
-Discuss your app idea → → /contact
+Built for Android with local device persistence for campaign progress, stars, coins, energy, power-ups, skins, and cached levels. Uses Google Firebase Cloud Firestore over HTTPS to download published levels and campaign settings without requiring an account.
 
-### 02 · For hiring teams
+#### Result
 
-See the design and development fit.
+Delivered the full campaign loop across chapters, local progress storage, Cloud Firestore level syncing, and store visual assets. Player retention metrics and external ratings are not reported here.
 
-Review my roles, 2 years of UI/UX experience and core toolkit. Then tell me where your mobile team needs support.
+#### What I’d do differently
 
-View hiring quick facts → → /#hiring
+I’d run playtests across wider phone aspect ratios earlier to fine-tune thumb reach between the grid board and bottom action buttons, and gather completion data per level to tune par thresholds.
 
-### 03 · For company owners
+### Summit Smash: Leader Fight
 
-Keep decisions clear from the start.
+Summit Smash: Leader Fight is a stylized low-poly arcade fighting game featuring versus arenas, unlockable outfits, and offline local progression.
 
-Agree on the problem, scope and review points before the work begins. Keep design decisions visible as they become app screens.
+Stack: React Native, AsyncStorage, Android
 
-Explore how I work → → /services
+Status: Released
 
-## Workflow
+#### Problem
 
-### 01: The idea
+Mobile arcade fighters often gate quick matches behind online logins, cluttered overlays, or aggressive ad prompts. Players want immediate pick-up-and-play bouts with clear progression and responsive tactile feedback.
 
-People · Problems · Flows
+#### Process and decisions
 
-We start with who will use the app and what gets in their way. I map the main journey so we can agree on what matters first.
+Designed around bold low-poly character contrast, clear orange-and-indigo arena theming, and instant local progression—tracking battles fought, win streaks, coins, diamonds, and unlockable characters, outfits, and arenas without account friction.
 
-### 02: The design
+#### Build notes
 
-Figma · Layout · Feedback
+Built in React Native for Android with AsyncStorage persistence for local battle stats, currencies, unlocked roster items, and player preferences. Integrates device vibration haptics for battle hits and configurable screen shake settings, with zero third-party ad SDKs or trackers.
 
-I shape the flow into screens with clear actions and useful feedback. We review the Figma design before moving into the build.
+#### Result
 
-### 03: The build
+Shipped the complete offline arcade battle loop, in-game shop for virtual currencies, haptic settings, and store key art (app icon and feature graphic). Store download figures and external ratings are not reported here.
 
-React Native · Expo · Components
+#### What I’d do differently
 
-I translate the agreed design into React Native components with Expo. We review the app's layout, interactions and states as the build takes shape.
+I’d capture gameplay screen recordings and in-match HUD screenshots early to complement the store key art, and run touch-latency tests across mid-range Android devices to tune hit feedback.
 
-### 04: The release
-
-Checks · Assets · Handoff
-
-We agree on the checks and release tasks the app needs. The handoff covers the build, known issues and next steps for the team.
-
-## Services
-
-### Mobile UI/UX design
-
-Help people find their way through your app. I use Figma to connect user flows, screen layouts and interaction states.
-
-Make the main journey easier to follow, from the first screen to the task people came to complete. We agree which flows and screens to design before work starts.
-
-- Main user flows and screen structure
-- Figma layouts and reusable design elements
-- Loading, empty and error states
-- Design review and implementation notes
-
-### React Native development
-
-Bring your mobile design into a working app. React Native and Expo keep the iOS and Android build connected through a shared codebase.
-
-Build the agreed screens and interactions in React Native with Expo. We define platform needs, integrations and review points around your app's scope.
-
-- Cross-platform mobile app development
-- Reusable screen components
-- Interaction and screen-state review
-- Build and handoff tasks agreed to scope
-
-### Figma to React Native
-
-Keep the details that make your design work. I connect Figma layouts and states to reusable React Native components.
-
-Turn an existing Figma design into app screens while keeping hierarchy, spacing and feedback in view. We review differences together and document the decisions.
-
-- Design review before implementation
-- Shared colour, spacing and type decisions
-- Components mapped to Figma elements
-- UI review against the agreed design
-
-## About chapters and principles
-
-### Design first
-
-Two years in UI/UX design have made me pay attention to the next step on a screen. I use Figma to work through layout, hierarchy and the choices people need to make.
-
-### Then the code
-
-React Native brings those decisions onto a phone. Building a screen makes me consider how its layout, content and feedback behave beyond the design file.
-
-### Now, both
-
-I bring design and development into the same conversation. I want the important details to stay visible as a Figma screen becomes a working app with Expo.
-
-### Make the next step clear
-
-People shouldn't have to decode a screen. Start with what they need to do, then use labels, hierarchy and feedback to guide them.
-
-### Design for the whole moment
-
-A screen needs more than its ideal state. Consider what happens when content is missing, something is loading, or an action needs another try.
-
-### Keep decisions connected
-
-Design choices need a reason that survives the move into code. Review the implementation against that reason, as well as the layout.
-
-Clear decisions. *Shared context.*
-
-Before work begins, let's agree on the scope, check-in rhythm and handoff. Reviews should explain what changed, why it changed, and what needs your input, so the design and build move forward together.
-
-## Contact feedback
-
-This form prepares a draft in your email app. Review it there and press send. Your message is not sent by this website.
-
-Action: Open email draft →
-
-Draft feedback: If your email app opened, review the draft and press send. Nothing has been sent yet. If it didn't open, email me directly using the address below.
-
-Failure: The email draft couldn't be prepared. Copy your message and email me directly.
-
-Validation: Add your name so I know who I'm speaking with. Enter a complete email address, such as alex@example.com. Add a few details about your app, role or question.
-
-## Footer
-
-Make something *different.*
-
-Designed with intent. Built to feel right. Bring the idea; let's find its next step.
-
-- A good first chapter starts with hello.
-- Got an app idea? I'm all ears. And glasses.
-- Small screen. Plenty of possibilities.
-- Your next app could start right here.
-- Still here? The contact page is a good next stop.
-
-You made it to the end. That deserves a hello.
-
-## Journal editorial plan
+## Published journal
 
 ### Figma to React Native without losing the details
 
-Plan a Figma to React Native workflow that keeps spacing, screen states and interactions connected. Preview the outline and the questions this guide explores.
+Turn Figma designs into React Native screens with a practical workflow for shared tokens, reusable components, app states, and device reviews.
 
-A Figma screen shows a moment. A mobile app has to handle what happens before and after it: a loading request, a long label, an empty list, or a keyboard covering the next action. Moving from Figma to React Native starts with making those moments visible. This guide will explore a small workflow for agreeing on screen states, mapping reusable elements, and reviewing an implementation against its design. The aim is to give designers and developers a shared way to discuss the details before those details turn into rework.
-
-- Start with the user flow, not an isolated screen
-- List loading, empty and error states
-- Agree on spacing, colour and type
-- Map Figma elements to components
-- Review keyboard and platform behaviour
-- Compare the build and document trade-offs
+Source: content/posts/figma-to-react-native.mdx
 
 ### Designing for thumbs: a guide to mobile reach
 
-Explore mobile thumb reach, touch targets and one-handed use. Preview a guide to reviewing app layouts across different grips, screen sizes and tasks.
+Design mobile layouts for real hands with practical checks for reach, touch targets, repeated actions, keyboard use, and accessible alternatives.
 
-A button can look perfectly placed on a desktop artboard and feel awkward on a phone. The difference may be the hand holding it, the size of the screen, or what someone is carrying while they use it. Designing for thumbs begins by noticing those conditions instead of treating one reach diagram as a rule for everyone. This guide will look at primary actions, repeated tasks, touch targets and alternative ways to complete a journey. It will also outline simple questions to bring into a hands-on review of a mobile layout.
-
-- Consider the task, grip and screen size
-- Find the actions people repeat
-- Review primary-action placement
-- Leave room around touch targets
-- Provide alternatives to difficult gestures
-- Review layouts on phones with different users
+Source: content/posts/designing-for-thumbs.mdx
 
 ### React Native animation with a clear purpose
 
-Plan React Native animation around feedback, continuity and reduced motion. Preview a guide to choosing useful transitions and checking them on real devices.
+Use React Native animation to explain feedback and transitions, with practical guidance on interruption, reduced motion, and real-device testing.
 
-An animation should help someone understand what just happened or where they can go next. A screen transition can preserve context; a small response can confirm a tap. Extra movement can also slow a task down or make an interface uncomfortable. Before choosing an animation technique in React Native, it helps to name the purpose of the movement and the state it explains. This guide will explore that planning step, along with interruption, reduced motion and device testing. Performance claims will need measurements from the actual app, rather than assumptions from a polished demo.
-
-- Name the purpose of each movement
-- Connect animation to component state
-- Choose an approach for the interaction
-- Handle interrupted transitions
-- Respect reduced-motion preferences
-- Measure and review on representative devices
+Source: content/posts/react-native-animation.mdx
 
 ### Build a tiny mobile design system before screen one
 
-Plan a small mobile design system with shared colour, type, spacing and states. Preview a Figma to React Native approach that leaves room for change.
+Create a small mobile design system that connects Figma and React Native through shared colours, typography, spacing, components, and app states.
 
-A small app does not need a library of every component it might use someday. It does need a few decisions that screens can share: how text is arranged, which colour signals an action, how spacing works, and what feedback looks like. A tiny mobile design system makes those decisions easier to find and discuss. This guide will explore a starting set in Figma and how it can connect to React Native components. It will also ask when to add a pattern, when to keep an exception, and how to make changes visible to the team.
+Source: content/posts/tiny-mobile-design-system.mdx
 
-- Define the smallest useful set of decisions
-- Choose semantic colours and text styles
-- Agree on spacing and component states
-- Connect Figma elements to React Native
-- Document exceptions with their reasons
-- Grow the system when patterns repeat
+### What UI/UX design brings to React Native
 
-### What two years of UI/UX design bring to code
+How a UI/UX design perspective shapes React Native development: hierarchy, screen states, component decisions, review conversations, and trade-offs.
 
-Preview a reflection on two years of UI/UX design and the move into React Native, from clearer screen states to more useful conversations about trade-offs.
-
-Two years in UI/UX design have given me a way to look at a screen before thinking about its components. I ask what the person using it needs to notice, what they can do next, and what happens if that action does not work. React Native brings those questions into implementation. This planned reflection will connect that design perspective with the decisions involved in building mobile interfaces. I will add examples from verified work before publication, including the choices that held up, the ones that changed, and the questions I still need to test.
-
-- Start with the action a screen needs to support
-- Translate hierarchy into layout decisions
-- Give non-ideal states the same attention
-- Discuss design constraints in code reviews
-- Add examples from verified project work
-- Identify questions to explore next
+Source: content/posts/design-experience-and-code.mdx
 
 ### Tell a mobile app story in a portfolio case study
 
-Plan a mobile app case study around the problem, your decisions and verified outcomes. Preview an outline that gives design and development equal context.
+Write a mobile app case study that explains the problem, your role, design decisions, implementation trade-offs, evidence, and what you would do next.
 
-A gallery of screens can show visual care without explaining what the work achieved. A useful mobile app case study gives those screens context: who needed help, what made the task difficult, and which decisions changed the experience. It also explains the author's role and the limits of the evidence. This guide will explore a structure that connects the problem, design choices and build notes without turning a project into a success story it cannot support. Where a result has not been measured, the case study should say what was delivered and what remains unknown.
-
-- Open with the user and the problem
-- Make your role and project scope explicit
-- Explain decisions with supporting evidence
-- Connect design choices to build constraints
-- Separate measured results from assumptions
-- Close with trade-offs and next steps
+Source: content/posts/portfolio-case-study-story.mdx

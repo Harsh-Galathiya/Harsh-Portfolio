@@ -9,6 +9,7 @@ out/
 # Other generated output
 dist/
 coverage/
+tmp/
 *.tsbuildinfo
 
 # Local environment and editor files

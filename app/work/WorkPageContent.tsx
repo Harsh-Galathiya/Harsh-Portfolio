@@ -1,15 +1,18 @@
 "use client";
 
-
-import { cases, pages, ui, siteUrl } from "@/content/site";
+import { useMemo, useState } from "react";
+import { cases, pages, ui, siteUrl, type CaseAsset } from "@/content/site";
 import { Highlight } from "@/components/Copy";
 import { JsonLd } from "@/components/JsonLd";
 import Link from "next/link";
 import SiteShell from "@/components/SiteShell";
-import { SpecPhoneMockup } from "@/components/Hero";
+import { CaseAssetGallery, CaseAssetLightbox, CaseIconBadge, CaseVisualPanel, collectCaseAssets } from "@/components/CaseMedia";
 import ClosingCTABand from "@/components/home/HomeCTA";
 
 export default function WorkPageContent() {
+  const [activeAsset, setActiveAsset] = useState<CaseAsset | null>(null);
+  const allAssets = useMemo(() => cases.flatMap(collectCaseAssets), []);
+
   return (
     <SiteShell>
       {/* Hero */}
@@ -25,6 +28,18 @@ export default function WorkPageContent() {
             }}
           >{<Highlight text={pages.work.heading} />}</h1>
           <p className="text-[19px] md:text-[21px] text-[#5E5E58] mt-6 max-w-xl font-normal leading-relaxed">{pages.work.body}</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            {cases.map((c, idx) => (
+              <a
+                key={c.id}
+                href={`#${c.id}`}
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white px-5 py-2 text-sm font-medium text-ink hairline-border transition-colors hover:border-[#2B35FF] hover:text-[#2B35FF]"
+              >
+                <span className="font-mono text-xs text-[#5E5E58]">0{idx + 1}</span>
+                <span>{c.title}</span>
+              </a>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -34,16 +49,18 @@ export default function WorkPageContent() {
           {cases.map((c, i) => (
             <div
               id={c.id} key={c.num}
-              className="rounded-[32px] p-8 md:p-12 bg-white hairline-border grid grid-cols-1 lg:grid-cols-12 gap-10 items-center transition-all duration-300 hover:border-[#2B35FF]"
+              className="rounded-[32px] p-8 md:p-12 bg-white hairline-border grid grid-cols-1 lg:grid-cols-12 gap-10 items-start transition-all duration-300 hover:border-[#2B35FF]"
             >
-              {/* Phone Thumbnail Panel */}
+              {/* Visual Panel */}
               <div
-                className={`lg:col-span-5 rounded-[28px] p-8 flex items-center justify-center ${i % 2 === 1 ? "lg:order-2" : ""}`}
+                className={`lg:col-span-5 rounded-[28px] p-6 sm:p-8 flex items-center justify-center ${i % 2 === 1 ? "lg:order-2" : ""}`}
                 style={{ background: c.panelBg }}
               >
-                <div className="scale-90 sm:scale-100">
-                  <SpecPhoneMockup screen="design" />
-                </div>
+                <CaseVisualPanel
+                  caseItem={c}
+                  showSwitcher={false}
+                  onSelectAsset={c.gallery?.length || c.icon || c.banner ? setActiveAsset : undefined}
+                />
               </div>
 
               {/* Case Metadata */}
@@ -55,16 +72,19 @@ export default function WorkPageContent() {
                     <span className="mono-label text-[12px] text-[#2B35FF]">{c.category}</span>
                   </div>
 
-                  <h2 className="text-3xl md:text-4xl font-medium tracking-tight text-ink mb-4">
-                    {c.title}
-                  </h2>
+                  <div className="flex items-center gap-4 mb-4">
+                    {c.icon && <CaseIconBadge icon={c.icon} sizeClass="w-14 h-14 rounded-[16px]" />}
+                    <h2 className="text-3xl md:text-4xl font-medium tracking-tight text-ink">
+                      {c.title}
+                    </h2>
+                  </div>
 
                   <p className="text-[17px] text-[#5E5E58] leading-relaxed mb-8">
                     {c.summary}
                   </p>
                 </div>
 
-                {c.published && <JsonLd data={{ "@context": "https://schema.org", "@type": "CreativeWork", name: c.title, description: c.summary, url: `${siteUrl}/work#${c.id}`, creator: { "@id": `${siteUrl}/#person` } }} />}
+                {c.published && <JsonLd data={{ "@context": "https://schema.org", "@type": "CreativeWork", name: c.title, description: c.summary, url: `${siteUrl}/work#${c.id}`, ...(c.banner ? { image: `${siteUrl}${c.banner.src}` } : {}), creator: { "@id": `${siteUrl}/#person` } }} />}
                 {!c.published && <p className="text-sm text-muted mb-6">{ui.draftNotice}</p>}
                 <p className="text-sm mb-4">{ui.timeline}: {c.timeline}</p>
                 {/* Table Breakdown */}
@@ -83,15 +103,28 @@ export default function WorkPageContent() {
                   </div>
                 </div>
 
-                <div className="mt-8 space-y-5">{c.sections.map(section => <section key={section.title} data-mindset={section.mindset}><h3 className="text-lg font-medium">{section.title}</h3><p className="text-sm text-muted mt-2">{section.body}</p></section>)}<div className="flex flex-wrap gap-4">{c.links.filter(link => link.href).map(link => <a key={link.label} className="underline text-accent" href={link.href!}>{link.label}</a>)}</div>
+                <div className="mt-8 space-y-5">{c.sections.map(section => <section key={section.title} data-mindset={section.mindset}><h3 className="text-lg font-medium">{section.title}</h3><p className="text-sm text-muted mt-2">{section.body}</p></section>)}<div className="flex flex-wrap items-center gap-5 pt-2">
                   <Link
                     href="/contact"
-                    className="inline-flex items-center gap-2 text-sm font-medium text-ink hover:text-[#2B35FF] transition-colors"
+                    className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-ink hover:text-[#2B35FF] transition-colors"
                   >
                     {ui.discussCase}
                   </Link>
+                  {c.links.filter(link => link.href).map(link => (
+                    <Link
+                      key={link.label}
+                      href={link.href!}
+                      className="inline-flex min-h-[44px] items-center text-sm font-mono text-[#5E5E58] underline underline-offset-4 hover:text-[#2B35FF] transition-colors"
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                </div>
                 </div>
               </div>
+
+              {/* Brand & Screen Assets Showcase */}
+              <CaseAssetGallery caseItem={c} onSelectAsset={setActiveAsset} />
             </div>
           ))}
         </div>
@@ -99,6 +132,13 @@ export default function WorkPageContent() {
 
       {/* CTA Band */}
       <ClosingCTABand />
+
+      <CaseAssetLightbox
+        assets={allAssets}
+        activeAsset={activeAsset}
+        onClose={() => setActiveAsset(null)}
+        onChange={setActiveAsset}
+      />
     </SiteShell>
   );
 }

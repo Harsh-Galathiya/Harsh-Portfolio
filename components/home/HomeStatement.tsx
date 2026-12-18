@@ -1,109 +1,68 @@
 "use client";
 
-
-import { chapters, home, ui } from "@/content/site";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { home } from "@/content/site";
 import { Highlight } from "@/components/Copy";
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { SpecPhoneMockup } from "@/components/Hero";
+import styles from "./HomeStatement.module.css";
+import ProcessScene from "./ProcessScenes";
+
+const steps = [
+  { id: "idea", num: "01", title: "The idea", heading: "Understand first. Then decide.", body: "Before drawing a screen, we get clear on who the app is for, what they need, and why your idea matters. Together, we choose the smallest useful version to build.", questions: ["Who are we helping?", "What problem should we solve?", "What belongs in version one?"], decision: "A focused brief, a main user journey, and an agreed scope.", label: "Discover & define" },
+  { id: "design", num: "02", title: "The design", heading: "Make the next step feel obvious.", body: "I can design the experience from scratch, or work with the Figma you already have. We think through navigation, visual hierarchy, accessibility, and every loading, empty, and error state.", questions: ["A clear path through each screen", "A consistent visual language", "A prototype to review together"], decision: "A reviewed design with the states and interactions mapped out.", label: "UI/UX & Figma" },
+  { id: "build", num: "03", title: "The build", heading: "Keep the design. Add the life.", body: "I translate Figma into reusable React Native components with Expo. Layouts become real screens; taps become navigation, data, and feedback. We review the working app as it takes shape.", questions: ["Figma details → reusable components", "Real data, navigation, and app states", "Device checks for iOS and Android"], decision: "A working app that stays true to the agreed design.", label: "React Native & Expo" },
+  { id: "release", num: "04", title: "The release", heading: "Go live. Listen. Keep improving.", body: "We test the key journeys, fix issues, and prepare the app for launch. Release also means store listings, collecting feedback, and deciding what comes next — with ASO for the app and SEO for its website, where included in scope.", questions: ["Test, fix, and publish the app", "App store optimization (ASO) & web SEO", "Listen to users and plan the next update"], decision: "A launch, a clear handoff, and a feedback loop for what’s next.", label: "Test, launch & learn" },
+];
 
 export default function FourChapters() {
-  const [activeIdx, setActiveIdx] = useState(0);
-  const activeChapter = chapters[activeIdx];
+  const [active, setActive] = useState(0);
+  const rows = useRef<(HTMLElement | null)[]>([]);
+  const reducedMotion = useReducedMotion();
 
-  return (
-    <section aria-labelledby="homestatement-section-1" className="py-24 md:py-32 px-6 md:px-12 text-white" style={{ background: "#121212" }}>
-      <div className="mx-auto max-w-[1296px]">
-        {/* Section Header */}
-        <div className="mb-16">
-          <p className="mono-label-dark mb-3">{home.workflow.eyebrow}</p>
-          <h2 id="homestatement-section-1"
-            className="font-medium tracking-tightest text-white"
-            style={{
-              fontSize: "clamp(34px, 5vw, 68px)",
-              lineHeight: "1.02",
-              letterSpacing: "-0.03em",
-            }}
-          >{<Highlight text={home.workflow.heading} light />}</h2>
-          <p className="text-[17px] text-[#A5A59E] mt-4 max-w-lg">{home.workflow.body}</p>
+  useEffect(() => {
+    let frame = 0;
+    function update() {
+      const anchor = window.innerHeight * .48;
+      let closest = 0;
+      let distance = Infinity;
+      rows.current.forEach((row, index) => {
+        if (!row) return;
+        const rect = row.getBoundingClientRect();
+        const nextDistance = Math.abs(rect.top + rect.height / 2 - anchor);
+        if (nextDistance < distance) { distance = nextDistance; closest = index; }
+      });
+      setActive(closest);
+    }
+    function schedule() { cancelAnimationFrame(frame); frame = requestAnimationFrame(update); }
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule); };
+  }, []);
+
+  return <section id="how-i-work" aria-labelledby="homestatement-section-1" className={styles.section}>
+    <div className={styles.inner}>
+      <header className={styles.header}><div><p className="mono-label-dark">{home.workflow.eyebrow}</p><h2 id="homestatement-section-1"><Highlight text={home.workflow.heading} light /></h2></div><p>Scroll through the thinking behind the making.<br /><span>From “what if?” to “what’s next?” ↓</span></p></header>
+      <nav className={styles.mobileNav} aria-label="Jump to a process step on mobile">{steps.map((step,index) => <a key={step.id} href={`#process-${step.id}`} aria-current={active === index ? 'step' : undefined}><span>{step.num}</span>{step.title}</a>)}</nav>
+      <div className={styles.layout}>
+        <div className={styles.chapters}>
+          {steps.map((step,index) => <article key={step.id} id={`process-${step.id}`} ref={el => { rows.current[index] = el; }} className={styles.chapter} data-active={active === index}>
+            <div className={styles.stepLabel}><span>{step.num}</span><p>{step.title}<small>{step.label}</small></p></div>
+            <h3>{step.heading}</h3><p className={styles.body}>{step.body}</p>
+            <ul className={styles.points}>{step.questions.map(question => <li key={question}><span aria-hidden="true">↳</span>{question}</li>)}</ul>
+            <div className={styles.decision}><span>WHAT WE LEAVE WITH</span><p>{step.decision}</p></div>
+            <motion.div className={styles.mobileScene} initial={reducedMotion ? false : { opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .15 }} transition={{ duration: .4 }}><ProcessScene index={index} /></motion.div>
+          </article>)}
         </div>
-
-        {/* Interactive Layout: Chapter Switcher on Left, Phone screen on Right */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Chapter Buttons / Descriptions */}
-          <div className="lg:col-span-7 space-y-4">
-            {chapters.map((chap, idx) => {
-              const isActive = activeIdx === idx;
-              return (
-                <div
-                  key={chap.num}
-                  role="button" tabIndex={0} aria-expanded={isActive} aria-controls={`chapter-${idx}`} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setActiveIdx(idx); } }} onClick={() => setActiveIdx(idx)}
-                  className="rounded-[24px] p-6 md:p-8 cursor-pointer transition-all duration-300"
-                  style={{
-                    background: isActive ? "#1A1A1A" : "transparent",
-                    border: isActive ? "1px solid #3A3A37" : "1px solid transparent",
-                  }}
-                >
-                  <div className="flex items-center gap-4">
-                    <span
-                      className="font-mono text-sm font-medium"
-                      style={{ color: isActive ? "#9AA0FF" : "#5E5E58" }}
-                    >
-                      {chap.num}
-                    </span>
-                    <h3
-                      className="text-xl md:text-2xl font-medium tracking-tight"
-                      style={{ color: isActive ? "#FFFFFF" : "#A5A59E" }}
-                    >
-                      {chap.title}
-                    </h3>
-                  </div>
-
-                  <AnimatePresence>
-                    {isActive && (
-                      <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: "auto" }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.3 }}
-                        id={`chapter-${idx}`} className="overflow-hidden"
-                      >
-                        <p className="text-[15px] text-[#D4D4CE] leading-relaxed mt-4 pl-9">
-                          <span className="block font-mono text-xs mb-3">{chap.subtitle}</span>{chap.body}
-                        </p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Interactive Phone Mockup on Right */}
-          <div className="lg:col-span-5 flex justify-center">
-            <div
-              className="rounded-[36px] p-8 md:p-10 flex items-center justify-center w-full max-w-[380px]"
-              style={{
-                background: "#1A1A1A",
-                border: "1px solid #3A3A37",
-              }}
-            >
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeChapter.screen}
-                  initial={{ opacity: 0, scale: 0.96, y: 8 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.96, y: -8 }}
-                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  <SpecPhoneMockup screen={activeChapter.screen} />
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </div>
-        </div>
+        <aside className={styles.stage} aria-label="Process illustration">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div key={active} initial={reducedMotion ? false : { opacity: 0, y: 16, scale: .98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={reducedMotion ? { opacity: 1 } : { opacity: 0, y: -10 }} transition={{ duration: reducedMotion ? 0 : .25 }}>
+              <ProcessScene index={active} />
+            </motion.div>
+          </AnimatePresence>
+        </aside>
       </div>
-    </section>
-  );
+      <div className={styles.footnote}><span>Different hats. One connected process.</span><span>Scope & review points, agreed together.</span></div>
+    </div>
+  </section>;
 }
-

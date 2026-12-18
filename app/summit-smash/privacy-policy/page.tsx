@@ -1,14 +1,9 @@
-import type { Metadata } from "next";
+import { legalSeo } from "@/content/site";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import SiteShell from "@/components/SiteShell";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy - Summit Smash: Leader Fight",
-  description:
-    "Privacy Policy for Summit Smash: Leader Fight, developed by Harsh Galathiya.",
-  alternates: { canonical: "/summit-smash/privacy-policy" },
-  robots: { index: true, follow: true },
-};
+export const metadata = pageMetadata(legalSeo[1]);
 
 export default function PrivacyPolicyPage() {
   return (

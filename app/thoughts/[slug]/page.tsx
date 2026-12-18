@@ -1,25 +1,42 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { journal, profile, siteUrl, ui } from "@/content/site";
+import { Fragment } from "react";
+import { journal, profile, siteUrl } from "@/content/site";
+import { getJournalContent } from "@/lib/journal-content";
 import { pageMetadata } from "@/lib/seo";
 import { BreadcrumbsJsonLd, JsonLd } from "@/components/JsonLd";
 import SiteShell from "@/components/SiteShell";
+import styles from "../Journal.module.css";
+
 type Props = { params: Promise<{ slug: string }> };
-export function generateStaticParams() { return journal.map(post => ({ slug: post.slug })); }
+export const dynamicParams = false;
+export function generateStaticParams() { return journal.filter(post => post.published).map(post => ({ slug: post.slug })); }
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
-  const post = journal.find(item => item.slug === slug);
+  const post = journal.find(item => item.slug === slug && item.published);
   if (!post) return {};
-  const meta = pageMetadata({ path: `/thoughts/${post.slug}`, title: post.title, description: post.description }, post.published);
-  return { ...meta, openGraph: { ...meta.openGraph, type: post.published ? "article" as const : "website" as const, ...(post.published && post.datePublished ? { publishedTime: post.datePublished, authors: [profile.name] } : {}) } };
+  const meta = pageMetadata({ path: `/thoughts/${post.slug}`, title: post.title, description: post.description });
+  return { ...meta, openGraph: { ...meta.openGraph, type: "article" as const, publishedTime: post.datePublished!, authors: [profile.name] } };
 }
-export default async function JournalPreview({ params }: Props) {
+function InlineText({ text }: { text: string }) {
+  const pieces = text.split(/(\[[^\]]+\]\([^)]+\))/g);
+  return <>{pieces.map((part,index) => {
+    const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (!link) return <Fragment key={index}>{part}</Fragment>;
+    return link[2].startsWith("/") ? <Link key={index} href={link[2]}>{link[1]}</Link> : <a key={index} href={link[2]}>{link[1]}</a>;
+  })}</>;
+}
+export default async function JournalArticle({ params }: Props) {
   const { slug } = await params;
-  const post = journal.find(item => item.slug === slug);
+  const post = journal.find(item => item.slug === slug && item.published);
   if (!post) notFound();
-  return <><BreadcrumbsJsonLd name={post.title} path={`/thoughts/${post.slug}`} />{post.published && post.datePublished && <JsonLd data={{ "@context": "https://schema.org", "@type": "BlogPosting", headline: post.title, description: post.description, datePublished: post.datePublished, author: { "@type": "Person", name: profile.name, url: siteUrl }, image: `${siteUrl}/thoughts/${post.slug}/opengraph-image` }} />}<SiteShell><article data-mindset={post.mindset} className="pt-40 pb-24 px-6 md:px-12 max-w-4xl mx-auto">
-    <p className="mono-label mb-6">{post.category} · {ui.planned}</p><h1 className="text-4xl md:text-6xl tracking-tight leading-tight">{post.title}</h1><p className="my-8 text-muted">{ui.draftPost}</p><h2 className="text-2xl mb-4">{ui.openingLabel}</h2><p className="leading-relaxed">{post.opening}</p>
-    <h2 className="text-2xl mt-12 mb-6">{ui.outlineLabel}</h2><ol className="list-decimal pl-6 space-y-3">{post.outline.map(item => <li key={item}>{item}</li>)}</ol>
-    <h2 className="text-2xl mt-12 mb-6">{ui.relatedTopics}</h2><ul className="space-y-4">{post.related.map(slug => { const related = journal.find(item => item.slug === slug)!; return <li key={slug}><Link className="text-accent underline" href={`/thoughts/${slug}`}>{related.title}</Link></li>; })}</ul><div className="flex flex-wrap gap-6 mt-10"><Link className="text-accent underline" href={post.service}>{post.service === "/work" ? ui.notFound.work : post.service === "/about" ? ui.readStory : ui.servicesLink}</Link><Link className="text-accent underline" href="/contact">{ui.journalCta}</Link></div>
-  </article></SiteShell></>;
+  const { blocks, headings, wordCount } = getJournalContent(slug);
+  const related = post.related.map(slug => journal.find(item => item.slug === slug && item.published)).filter(item => item !== undefined);
+  return <><BreadcrumbsJsonLd name={post.title} path={`/thoughts/${post.slug}`} /><JsonLd data={{ "@context": "https://schema.org", "@type": "BlogPosting", headline: post.title, description: post.description, datePublished: post.datePublished, dateModified: post.datePublished, author: { "@type": "Person", "@id": `${siteUrl}/#person`, name: profile.name, url: `${siteUrl}/about` }, publisher: { "@id": `${siteUrl}/#person` }, mainEntityOfPage: `${siteUrl}/thoughts/${post.slug}`, image: `${siteUrl}/thoughts/${post.slug}/opengraph-image`, wordCount, inLanguage: "en-IN" }} /><SiteShell>
+    <article className={styles.article}>
+      <header className={styles.articleHeader}><Link href="/thoughts" className={styles.back}>← All articles</Link><p className="mono-label">{post.category} / {post.readingTime}</p><h1>{post.title}</h1><div className={styles.byline}><Link href="/about">{profile.name}</Link><span>{profile.role}</span><time dateTime={post.datePublished!}>17 December 2026</time></div></header>
+      <div className={styles.readingLayout}><aside className={styles.contents}><details open><summary>In this article</summary><nav aria-label="Article contents">{headings.map(heading => <a key={heading.id} href={`#${heading.id}`}>{heading.text}</a>)}</nav></details></aside><div className={styles.prose}>{blocks.map((block,index) => block.type === "heading" ? <h2 key={block.id} id={block.id}>{block.text}</h2> : block.type === "list" ? <ul key={index}>{block.items.map(item => <li key={item}><InlineText text={item} /></li>)}</ul> : <p key={index}><InlineText text={block.text} /></p>)}<div className={styles.authorNote}><span aria-hidden="true">✳</span><div><p>Written by Harsh Galathiya</p><p>Thoughts from the space between interface design and mobile development.</p><Link href={post.service}>{post.service === "/work" ? "Explore the projects" : post.service === "/about" ? "More about my approach" : "Explore design & development services"} ↗</Link></div></div></div></div>
+    </article>
+    <section className={styles.related} aria-labelledby="related-title"><div className={styles.inner}><p className="mono-label">Keep reading</p><h2 id="related-title">Another perspective.</h2><div className={styles.relatedGrid}>{related.map(item => <Link key={item.slug} href={`/thoughts/${item.slug}`}><span>{item.category} / {item.readingTime}</span><h3>{item.title}</h3><span className={styles.readLink}>Read article ↗</span></Link>)}</div></div></section>
+  </SiteShell></>;
 }

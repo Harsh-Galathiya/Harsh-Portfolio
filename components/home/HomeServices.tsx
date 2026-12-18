@@ -80,10 +80,10 @@ export default function WhatIDoAndHiring() {
                   {ui.resume}
                 </Link>
                 <Link
-                  href="/about"
+                  href="/about#experience"
                   className="rounded-full px-7 py-3 text-[14px] font-medium text-ink hairline-border bg-white hover:border-[#2B35FF] hover:text-[#2B35FF] transition-colors"
                 >
-                  {ui.readStory}
+                  See company experience
                 </Link>
               </div>
             </div>

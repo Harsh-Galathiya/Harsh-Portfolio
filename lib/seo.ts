@@ -4,7 +4,7 @@ import { profile, seo, siteUrl } from "@/content/site";
 export type SeoPage = { path: string; title: string; description: string; keyword?: string };
 export function pageMetadata(page: SeoPage, published = true): Metadata {
   const url = `${siteUrl}${page.path === "/" ? "" : page.path}`;
-  const image = `${siteUrl}${page.path === "/" ? "" : page.path}/opengraph-image`;
+  const image = `${siteUrl}${page.path === "/" || page.path.endsWith("/privacy-policy") ? "" : page.path}/opengraph-image`;
   return {
     title: { absolute: page.title }, description: page.description,
     alternates: { canonical: url },

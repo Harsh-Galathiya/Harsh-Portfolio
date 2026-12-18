@@ -1,44 +1,61 @@
 ---
 slug: "designing-for-thumbs"
 title: "Designing for thumbs: a guide to mobile reach"
-description: "Explore mobile thumb reach, touch targets and one-handed use. Preview a guide to reviewing app layouts across different grips, screen sizes and tasks."
-keyword: "mobile thumb reach"
-datePublished: null
+description: "Design mobile layouts for real hands with practical checks for reach, touch targets, repeated actions, keyboard use, and accessible alternatives."
+datePublished: "2026-12-17"
 category: "Mobile UX"
-readingTime: "[Reading time after editing]"
-status: "draft"
-mindset: "designer"
-searchIntent: "Understand mobile ergonomics and review layouts"
+readingTime: "4 min read"
+status: "published"
 ---
 
-A button can look perfectly placed on a desktop artboard and feel awkward on a phone. The difference may be the hand holding it, the size of the screen, or what someone is carrying while they use it. Designing for thumbs begins by noticing those conditions instead of treating one reach diagram as a rule for everyone. This guide will look at primary actions, repeated tasks, touch targets and alternative ways to complete a journey. It will also outline simple questions to bring into a hands-on review of a mobile layout.
+A button can look perfectly placed on an artboard and feel awkward on a phone. Someone may be holding a bag, using their non-dominant hand, or trying to complete a task while standing. The screen is only one part of that interaction.
 
-## Consider the task, grip and screen size
-
-[Draft section to write and verify.]
+Designing for thumbs starts with the task and the conditions around it. A reach diagram can be a useful prompt, but it does not represent every hand, grip, device, or access need. The useful question is whether the people using the app can complete important actions comfortably and reliably.
 
 ## Find the actions people repeat
 
-[Draft section to write and verify.]
+List what someone does most often. In a learning app, opening the next lesson and choosing an answer might happen repeatedly, while changing an account setting happens occasionally. Frequency helps decide which actions deserve the most convenient placement.
 
-## Review primary-action placement
+Consider the cost of a missed tap too. Destructive actions should be distinct from routine navigation. Giving two neighbouring controls the same visual weight can make a fast interaction less predictable, even when both targets are technically large enough.
 
-[Draft section to write and verify.]
+## Give touch targets room
 
-## Leave room around touch targets
+The visible icon and its touch target are different things. A small icon can sit inside a larger interactive area. Apple gives 44 by 44 points as a general button hit-region guideline, while Android accessibility guidance recommends at least 48 by 48 dp. Use the relevant platform guidance rather than treating points, dp, and CSS pixels as interchangeable.
 
-[Draft section to write and verify.]
+Size alone is not enough. Leave space between controls, especially when the actions have different consequences. On a dense toolbar, test the actual tap areas rather than judging only the artwork. Invisible overlapping hit regions can make a clean layout difficult to operate.
 
-## Provide alternatives to difficult gestures
+## Place the next action with context
 
-[Draft section to write and verify.]
+A bottom action can be convenient for a repeated task, but a permanently fixed button also consumes space. It can cover content, compete with system gestures, or become separated from the information that explains the decision.
 
-## Review layouts on phones with different users
+Choose placement by walking through the screen. What must someone read before acting? Does the action apply to the whole page or one item? Would an inline control keep that relationship clearer? On a long form, a final action after the fields may communicate completion better than a floating control with unclear scope.
 
-[Draft section to write and verify.]
+## Include the keyboard in the layout
 
-## Internal links
+Review forms while entering data, rather than only in their empty state. Make sure the focused field, its label, and any relevant error remain visible. Check whether someone can move between fields and reach the submit action without dismissing the keyboard unnecessarily.
 
-- [Related editorial preview](/thoughts/tiny-mobile-design-system)
-- [Related editorial preview](/thoughts/portfolio-case-study-story)
-- [Relevant service or case-study page](/services)
+Keep entered information when validation fails. Explain which value needs attention and how to correct it. A comfortable form is partly about reach, but it is also about avoiding repeated effort when the app encounters an ordinary mistake.
+
+## Offer alternatives to difficult gestures
+
+A swipe can be efficient after someone learns it. It can also be difficult to discover or execute. Give important actions an accessible control as well, and make the result understandable without relying on motion alone.
+
+For actions such as dismissing an item, consider how someone using assistive technology or a different input method completes the same task. A gesture should add convenience without becoming the only way to proceed.
+
+## Test with hands, not only frames
+
+Try the main journey on more than one phone. Use different grips, larger text, and realistic content. Ask someone to complete a task without explaining the controls first, then watch for repeated adjustments, hesitation, and missed taps.
+
+Treat these observations as evidence to investigate. One person struggling does not prove every user will struggle, and one successful demo does not establish broad usability. Record the device, task, and conditions so the next design decision has a useful basis.
+
+## A practical review
+
+- Important actions have distinct, comfortably sized tap areas.
+- Frequent actions are reachable in the intended context.
+- Keyboard and larger text do not hide essential controls.
+- Important gestures have another accessible route.
+- Errors preserve work and explain the next step.
+
+## Sources
+
+See [Apple’s button guidance](https://developer.apple.com/design/human-interface-guidelines/buttons) and [Android touch target guidance](https://support.google.com/accessibility/android/answer/7101858?hl=en). For the implementation side, read [Figma to React Native](/thoughts/figma-to-react-native).

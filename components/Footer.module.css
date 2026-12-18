@@ -1,8 +1,8 @@
-.footer { overflow:hidden; background:var(--ink); color:var(--paper); }
-.container { max-width:1296px; margin:0 auto; padding:clamp(64px,8vw,112px) 48px 0; }
+.footer { overflow:hidden; background:var(--ink); color:var(--paper); padding-inline:48px; }
+.container { max-width:1296px; margin:0 auto; padding:clamp(64px,8vw,112px) 0 0; }
 .intro { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:48px; }
 .label,.columnLabel { color:var(--dark-muted); font-family:var(--font-mono),monospace; font-size:12px; line-height:1.6; }
-.heading { margin-top:20px; max-width:760px; font-size:clamp(52px,7.4vw,104px); font-weight:500; line-height:.98; letter-spacing:-.035em; }
+.heading { margin-top:20px; max-width:850px; font-size:clamp(52px,6.5vw,88px); font-weight:500; line-height:.98; letter-spacing:-.035em; }
 .heading em { color:var(--accent-light); font-family:var(--font-serif),Georgia,serif; font-weight:400; }
 .description { margin-top:28px; max-width:510px; color:var(--dark-muted-light); font-size:clamp(18px,1.6vw,21px); line-height:1.5; }
 .mascotGroup { display:flex; align-items:center; width:380px; padding-bottom:8px; }
@@ -50,7 +50,7 @@
  .columns { gap:32px; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr); }
 }
 @media (max-width:767px) {
- .container { padding-inline:24px; }
+ .footer { padding-inline:24px; }
  .intro { gap:36px; }
  .heading { max-width:560px; }
  .mascotGroup { width:min(100%,380px); justify-self:start; }
@@ -74,3 +74,16 @@
  .heading { font-size:48px; }
 }
 
+
+/* Let the footer’s visual band span the viewport while its text follows the site grid. */
+.strip { width:100vw; margin-inline:calc(50% - 50vw); }
+@media(prefers-reduced-motion:reduce) { .mascot { transition:none; }.mascot:hover,.mascot:active { transform:none; } }
+
+@media(max-width:767px) {
+ .mascotGroup { display:grid; grid-template-columns:minmax(0,1fr) 112px; gap:20px; align-items:center; }
+ .mascotColumn { margin-left:0; }
+ .mascot { width:112px; height:112px; }
+ .mascotColumn .label { max-width:112px; text-align:center; font-size:9px; }
+ .bubble { min-height:100px; margin-bottom:0; padding:14px; font-size:14px; }
+ .bubble::after { right:-10px; border-left-width:12px; }
+}
