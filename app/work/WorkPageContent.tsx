@@ -9,9 +9,11 @@ import SiteShell from "@/components/SiteShell";
 import { CaseAssetGallery, CaseAssetLightbox, CaseIconBadge, CaseVisualPanel, collectCaseAssets } from "@/components/CaseMedia";
 import ClosingCTABand from "@/components/home/HomeCTA";
 
-export default function WorkPageContent() {
+export default function WorkPageContent({ projectId, children }: { projectId?: string; children?: React.ReactNode }) {
+  const selectedCases = cases.filter(project => project.published && (!projectId || project.id === projectId));
+  const project = projectId ? selectedCases[0] : undefined;
   const [activeAsset, setActiveAsset] = useState<CaseAsset | null>(null);
-  const allAssets = useMemo(() => cases.flatMap(collectCaseAssets), []);
+  const allAssets = useMemo(() => selectedCases.flatMap(collectCaseAssets), [projectId]);
 
   return (
     <SiteShell>
@@ -26,10 +28,10 @@ export default function WorkPageContent() {
               lineHeight: "0.98",
               letterSpacing: "-0.035em",
             }}
-          >{<Highlight text={pages.work.heading} />}</h1>
-          <p className="text-[19px] md:text-[21px] text-[#5E5E58] mt-6 max-w-xl font-normal leading-relaxed">{pages.work.body}</p>
+          >{<Highlight text={project?.title || pages.work.heading} />}</h1>
+          <p className="text-[19px] md:text-[21px] text-[#5E5E58] mt-6 max-w-xl font-normal leading-relaxed">{project?.summary || pages.work.body}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            {cases.map((c, idx) => (
+            {selectedCases.map((c, idx) => (
               <a
                 key={c.id}
                 href={`#${c.id}`}
@@ -46,7 +48,7 @@ export default function WorkPageContent() {
       {/* Alternating Case Rows */}
       <section aria-label={ui.workCases} className="py-24 md:py-32 px-6 md:px-12" style={{ background: "#F5F5F1" }}>
         <div className="mx-auto max-w-[1296px] space-y-16">
-          {cases.map((c, i) => (
+          {selectedCases.map((c, i) => (
             <div
               id={c.id} key={c.num}
               className="rounded-[32px] p-8 md:p-12 bg-white hairline-border grid grid-cols-1 lg:grid-cols-12 gap-10 items-start transition-all duration-300 hover:border-[#2B35FF]"
@@ -75,7 +77,7 @@ export default function WorkPageContent() {
                   <div className="flex items-center gap-4 mb-4">
                     {c.icon && <CaseIconBadge icon={c.icon} sizeClass="w-14 h-14 rounded-[16px]" />}
                     <h2 className="text-3xl md:text-4xl font-medium tracking-tight text-ink">
-                      {c.title}
+                      <Link href={`/work/${c.slug}`}>{c.title}</Link>
                     </h2>
                   </div>
 
@@ -84,7 +86,7 @@ export default function WorkPageContent() {
                   </p>
                 </div>
 
-                {c.published && <JsonLd data={{ "@context": "https://schema.org", "@type": "CreativeWork", name: c.title, description: c.summary, url: `${siteUrl}/work#${c.id}`, ...(c.banner ? { image: `${siteUrl}${c.banner.src}` } : {}), creator: { "@id": `${siteUrl}/#person` } }} />}
+                {c.published && <JsonLd data={{ "@context": "https://schema.org", "@type": "CreativeWork", name: c.title, description: c.summary, url: `${siteUrl}/work/${c.slug}`, ...(c.banner ? { image: `${siteUrl}${c.banner.src}` } : {}), creator: { "@id": `${siteUrl}/#person` } }} />}
                 {!c.published && <p className="text-sm text-muted mb-6">{ui.draftNotice}</p>}
                 <p className="text-sm mb-4">{ui.timeline}: {c.timeline}</p>
                 {/* Table Breakdown */}
@@ -130,6 +132,7 @@ export default function WorkPageContent() {
         </div>
       </section>
 
+      {children}
       {/* CTA Band */}
       <ClosingCTABand />
 

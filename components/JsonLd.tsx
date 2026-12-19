@@ -1,4 +1,4 @@
-import { about, cases, profile, services, siteUrl } from "@/content/site";
+import { cases, profile, services, siteUrl, type CaseStudy } from "@/content/site";
 
 export function JsonLd({ data }: { data: Record<string, unknown> }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
@@ -9,16 +9,22 @@ export function ProfilePageJsonLd() {
 }
 
 export function ServicesJsonLd() {
-  return <JsonLd data={{ "@context": "https://schema.org", "@type": "ItemList", name: "React Native development and UI/UX design services", url: `${siteUrl}/services`, itemListElement: services.map((service,index) => ({ "@type": "ListItem", position: index + 1, item: { "@type": "Service", name: service.title, description: service.description, provider: { "@id": `${siteUrl}/#person` }, url: `${siteUrl}/services` } })) }} />;
+  return <JsonLd data={{ "@context": "https://schema.org", "@type": "ItemList", name: "React Native development and UI/UX design services", url: `${siteUrl}/services`, itemListElement: services.map((service,index) => ({ "@type": "ListItem", position: index + 1, item: { "@type": "Service", name: service.title, description: service.description, provider: { "@id": `${siteUrl}/#person` }, url: `${siteUrl}/services/${service.slug}` } })) }} />;
 }
 
 export function ProjectsJsonLd() {
-  return <JsonLd data={{ "@context": "https://schema.org", "@type": "ItemList", name: "Mobile app and game case studies", url: `${siteUrl}/work`, itemListElement: cases.filter(project => project.published).map((project,index) => ({ "@type": "ListItem", position: index + 1, item: { "@type": "CreativeWork", name: project.title, description: project.summary, url: `${siteUrl}/work#${project.id}`, creator: { "@id": `${siteUrl}/#person` }, ...(project.banner ? { image: `${siteUrl}${project.banner.src}` } : {}) } })) }} />;
+  return <JsonLd data={{ "@context": "https://schema.org", "@type": "ItemList", name: "Mobile app and game case studies", url: `${siteUrl}/work`, itemListElement: cases.filter(project => project.published).map((project,index) => ({ "@type": "ListItem", position: index + 1, item: { "@type": "CreativeWork", name: project.title, description: project.summary, url: `${siteUrl}/work/${project.slug}`, creator: { "@id": `${siteUrl}/#person` }, ...(project.banner ? { image: `${siteUrl}${project.banner.src}` } : {}) } })) }} />;
 }
-export function BreadcrumbsJsonLd({ name, path }: { name: string; path: string }) {
+export function SoftwareApplicationJsonLd({ project }: { project: CaseStudy }) {
+  const store = project.links.find(link => link.href?.startsWith("https://play.google.com/"));
+  return <JsonLd data={{ "@context": "https://schema.org", "@type": "SoftwareApplication", "@id": `${siteUrl}/work/${project.slug}#app`, name: project.title, description: project.summary, url: `${siteUrl}/work/${project.slug}`, applicationCategory: project.slug === "vocabwise" ? "EducationalApplication" : "GameApplication", ...(project.stack.includes("Android") ? { operatingSystem: "Android" } : {}), creator: { "@id": `${siteUrl}/#person` }, ...(project.icon ? { image: `${siteUrl}${project.icon.src}` } : {}), ...(project.gallery?.length ? { screenshot: project.gallery.map(asset => `${siteUrl}${asset.src}`) } : {}), ...(store ? { installUrl: store.href, sameAs: store.href } : {}) }} />;
+}
+
+export function BreadcrumbsJsonLd({ name, path, parent }: { name: string; path: string; parent?: { name: string; path: string } }) {
   return <JsonLd data={{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
     { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
-    { "@type": "ListItem", position: 2, name, item: `${siteUrl}${path}` },
+    ...(parent ? [{ "@type": "ListItem", position: 2, name: parent.name, item: `${siteUrl}${parent.path}` }] : []),
+    { "@type": "ListItem", position: parent ? 3 : 2, name, item: `${siteUrl}${path}` },
   ] }} />;
 }
 export function IdentityJsonLd() {
@@ -29,7 +35,8 @@ export function IdentityJsonLd() {
       name: profile.name,
       jobTitle: profile.role,
       worksFor: { "@type": "Organization", name: profile.currentCompany },
-      alumniOf: about.experience.filter(job => job.type === "Employment").map(job => ({ "@type": "Organization", name: job.company })),
+      mainEntityOfPage: { "@id": `${siteUrl}/about#page` },
+      subjectOf: { "@id": `${siteUrl}/about#page` },
       description: profile.statement,
       url: siteUrl,
       email: profile.email,

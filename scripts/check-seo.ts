@@ -3,10 +3,17 @@ import path from "node:path";
 import ts from "typescript";
 import { about, profile, seo, legalSeo, journal, cases, siteUrl } from "../content/site";
 import articleSources from "../content/journal.generated.json";
+import { publishedPages, serviceGuides } from "../content/discovery";
 
 const failures: string[] = [];
 const assert = (condition: boolean, message: string) => { if (!condition) failures.push(message); };
-const pages = [...Object.values(seo), ...legalSeo, ...journal.filter(post => post.published).map(post => ({ path: `/thoughts/${post.slug}`, title: post.title, description: post.description }))];
+const pages = publishedPages;
+assert(new Set(pages.map(page => page.path)).size === pages.length, "Published route registry has duplicate paths");
+assert(cases.filter(project => project.published).every(project => pages.some(page => page.path === `/work/${project.slug}`)), "A published project is missing its route");
+for (const [slug, guide] of Object.entries(serviceGuides)) {
+  assert(guide.articles.every(slug => journal.some(post => post.slug === slug && post.published)), `${slug}: related article is unpublished or missing`);
+  assert(guide.projects.every(slug => cases.some(project => project.slug === slug && project.published)), `${slug}: related project is unpublished or missing`);
+}
 for (const page of pages) {
   assert(page.title.length <= 60, `${page.path}: title is ${page.title.length} characters (maximum 60)`);
   assert(page.description.length >= 120 && page.description.length <= 160, `${page.path}: description is ${page.description.length} characters (120–160 required)`);
@@ -76,9 +83,25 @@ if (process.argv.includes("--rendered")) {
     for (const image of html.matchAll(/<img\b[^>]*>/g)) assert(/\balt=/.test(image[0]), `${page.path}: rendered image lacks alt`);
     const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
     assert(new Set(ids).size === ids.length, `${page.path}: duplicate element IDs`);
+    const schemas: Record<string, any>[] = [];
     for (const script of rawHtml.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
-      try { JSON.parse(script[1]); } catch { assert(false, `${page.path}: invalid structured data JSON`); }
+      try { schemas.push(JSON.parse(script[1])); } catch { assert(false, `${page.path}: invalid structured data JSON`); }
     }
+    const identity = schemas.flatMap(schema => schema["@graph"] || []).find(entity => entity["@type"] === "Person");
+    assert(identity?.["@id"] === `${siteUrl}/#person` && !identity.alumniOf, `${page.path}: personal entity missing or incorrectly lists employers as alumni`);
+    assert(schemas.some(schema => schema["@graph"]?.some((entity: any) => entity["@type"] === "WebSite")), `${page.path}: WebSite schema missing`);
+    if (page.path.startsWith("/work/")) {
+      const project = cases.find(project => `/work/${project.slug}` === page.path)!;
+      const app = schemas.find(schema => schema["@type"] === "SoftwareApplication");
+      assert(!!app && app.name === project.title && app.url === `${siteUrl}${page.path}`, `${page.path}: SoftwareApplication identity differs from visible project`);
+      assert(!app?.aggregateRating && !app?.review && !app?.offers && !app?.datePublished && !app?.interactionStatistic, `${page.path}: unsupported rating, pricing, release or download claim`);
+      assert(project.sections.every(section => html.includes(section.title) && html.includes(section.body.slice(0, 45).replace(/&/g, "&amp;"))), `${page.path}: project content is absent from crawlable HTML`);
+      if (project.slug === "gun-fire-grid") assert(app?.installUrl === "https://play.google.com/store/apps/details?id=com.game.gunfiregrid" && html.includes(app.installUrl), "Gun Fire Grid: verified store link missing from HTML or schema");
+      assert(schemas.filter(schema => schema["@type"] === "SoftwareApplication").length === 1, `${page.path}: duplicate app schema`);
+    }
+    if (page.path.startsWith("/services/")) assert(schemas.some(schema => schema["@type"] === "Service" && schema.url === `${siteUrl}${page.path}`), `${page.path}: Service schema missing`);
+    if (page.path !== "/" && !page.path.endsWith("/privacy-policy")) assert(schemas.some(schema => schema["@type"] === "BreadcrumbList"), `${page.path}: breadcrumbs missing`);
+    if (process.env.GOOGLE_SITE_VERIFICATION) assert(html.includes(`name="google-site-verification" content="${process.env.GOOGLE_SITE_VERIFICATION}"`), `${page.path}: Search Console token missing`);
     for (const anchor of html.matchAll(/<a\b[^>]*href="([^"]+)"/g)) {
       const href = decode(anchor[1]);
       if (!href.startsWith("/") && !href.startsWith("#")) continue;
@@ -108,6 +131,7 @@ if (process.argv.includes("--rendered")) {
   if (fs.existsSync(sitemapFile)) {
     const sitemap = fs.readFileSync(sitemapFile, "utf8");
     for (const page of pages) assert(sitemap.includes(`<loc>${siteUrl}${page.path === "/" ? "" : page.path}</loc>`), `${page.path}: missing from sitemap`);
+    assert((sitemap.match(/<loc>/g) || []).length === pages.length, "Sitemap contains duplicate, unpublished or unregistered pages");
   }
   const robotsFile = path.join(".next/server/app", "robots.txt.body");
   assert(fs.existsSync(robotsFile), "Built robots.txt is missing");

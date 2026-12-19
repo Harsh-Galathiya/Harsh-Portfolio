@@ -131,7 +131,7 @@ export default function Hero() {
     <section aria-labelledby="hero-heading" className={styles.hero}>
       <div className={styles.heroMain}>
         <p className="mono-label">{home.hero.eyebrow}</p>
-        <h1 id="hero-heading">Your next app.<br />Built to <em>feel right.</em></h1>
+        <h1 id="hero-heading">React Native developer.<br /><em>UI/UX designer.</em></h1>
         <p className={styles.heroBody}>{home.hero.body}</p>
         <div className={styles.actions}><Link href="#selected-work" className={styles.primary}>Explore my work <span aria-hidden="true">↗</span></Link><Link href="/contact" className={styles.secondary}>Let’s talk about your app <span aria-hidden="true">→</span></Link></div>
         <div className={styles.heroProof}><span>React Native & Expo</span><i aria-hidden="true">✳</i><span>Figma to code</span><i aria-hidden="true">✳</i><span>UI/UX design</span></div>

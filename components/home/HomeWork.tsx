@@ -14,7 +14,7 @@ export default function SelectedWork() {
     <div className={styles.inner}>
       <header className={styles.header}><div><p className="mono-label">{home.work.eyebrow}</p><h2 id="homework-section-1"><Highlight text="Less talk. *More making.*" /></h2></div><Link href="/work">Explore all projects <span aria-hidden="true">↗</span></Link></header>
       <div className={styles.grid}>{cases.map((project,index) => <article key={project.id} className={`${styles.project} ${index === 0 ? styles.featured : ''}`}>
-        <Link href={`/work#${project.id}`} className={styles.projectLink} aria-label={`Explore ${project.title}: ${teasers[index].title}`}>
+        <Link href={`/work/${project.slug}`} className={styles.projectLink}>
           <div className={styles.visual} style={{ background: project.panelBg }}>
             <div className={styles.visualMeta}><span>SELECTED / 0{index + 1}</span><span>{project.category}</span></div>
             {index === 0 ? <div className={styles.screenComposition}><span className={styles.wordmark}>Words worth<br /><em>remembering.</em></span><div className={styles.screenBack}><Image src={project.gallery![0].src} alt={project.gallery![0].alt} width={240} height={520} sizes="(max-width: 767px) 150px, 210px" /></div><div className={styles.screenFront}><Image src={project.gallery![2].src} alt={project.gallery![2].alt} width={240} height={520} sizes="(max-width: 767px) 160px, 220px" /></div><span className={styles.visualStar} aria-hidden="true">✳</span></div> : <div className={styles.bannerComposition}>{project.banner && <Image src={project.banner.src} alt={project.banner.alt} width={1024} height={500} sizes="(max-width: 767px) 90vw, 45vw" />}</div>}

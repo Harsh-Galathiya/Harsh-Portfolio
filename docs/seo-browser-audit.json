@@ -1,0 +1,1603 @@
+{
+  "base": "http://127.0.0.1:3002",
+  "timestamp": "2026-12-19T17:45:31.030Z",
+  "browser": "Chrome/159.0.8154.112",
+  "layouts": [
+    {
+      "width": 320,
+      "route": "/",
+      "overflow": false,
+      "h1": "React Native developer.UI/UX designer.",
+      "missingAlt": 0,
+      "images": [
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fmascot.png&w=48&q=75",
+          "width": 40,
+          "naturalWidth": 426,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "",
+          "width": 138,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 148,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 34,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 222,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 34,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 222,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 34,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 112,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        }
+      ],
+      "mainCount": 1
+    },
+    {
+      "width": 320,
+      "route": "/work/vocabwise",
+      "overflow": false,
+      "h1": "VocabWise",
+      "missingAlt": 0,
+      "images": [
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fmascot.png&w=48&q=75",
+          "width": 40,
+          "naturalWidth": 426,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fapps%2Fvocabwise%2Fscreen-native-language.jpg&w=640&q=75",
+          "width": 156,
+          "naturalWidth": 201,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fapps%2Fvocabwise%2Ficon.webp&w=128&q=75",
+          "width": 54,
+          "naturalWidth": 1024,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "",
+          "width": 204,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fapps%2Fvocabwise%2Ficon.webp&w=128&q=75",
+          "width": 110,
+          "naturalWidth": 1024,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 93,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 93,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 93,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 93,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 93,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 93,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 112,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        }
+      ],
+      "mainCount": 1
+    },
+    {
+      "width": 320,
+      "route": "/work/gun-fire-grid",
+      "overflow": false,
+      "h1": "Gun Fire Grid: Shooting Puzzle",
+      "missingAlt": 0,
+      "images": [
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fmascot.png&w=48&q=75",
+          "width": 40,
+          "naturalWidth": 426,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fapps%2Fgunfire-grid%2Fscreen-title.jpg&w=640&q=75",
+          "width": 156,
+          "naturalWidth": 201,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fapps%2Fgunfire-grid%2Ficon.webp&w=128&q=75",
+          "width": 56,
+          "naturalWidth": 250,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "",
+          "width": 204,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fapps%2Fgunfire-grid%2Ficon.webp&w=128&q=75",
+          "width": 112,
+          "naturalWidth": 250,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 93,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 93,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 93,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 93,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 93,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 112,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        }
+      ],
+      "mainCount": 1
+    },
+    {
+      "width": 320,
+      "route": "/work/summit-smash",
+      "overflow": false,
+      "h1": "Summit Smash: Leader Fight",
+      "missingAlt": 0,
+      "images": [
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fmascot.png&w=48&q=75",
+          "width": 40,
+          "naturalWidth": 426,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fapps%2Fsummit-smash%2Ficon.jpg&w=128&q=75",
+          "width": 156,
+          "naturalWidth": 512,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fapps%2Fsummit-smash%2Ficon.jpg&w=128&q=75",
+          "width": 56,
+          "naturalWidth": 512,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "",
+          "width": 204,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fapps%2Fsummit-smash%2Ficon.jpg&w=128&q=75",
+          "width": 112,
+          "naturalWidth": 512,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 112,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        }
+      ],
+      "mainCount": 1
+    },
+    {
+      "width": 320,
+      "route": "/services/mobile-ui-ux-design",
+      "overflow": false,
+      "h1": "Mobile UI/UX design",
+      "missingAlt": 0,
+      "images": [
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fmascot.png&w=48&q=75",
+          "width": 40,
+          "naturalWidth": 426,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "",
+          "width": 112,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        }
+      ],
+      "mainCount": 1
+    },
+    {
+      "width": 320,
+      "route": "/services/react-native-development",
+      "overflow": false,
+      "h1": "React Native development",
+      "missingAlt": 0,
+      "images": [
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fmascot.png&w=48&q=75",
+          "width": 40,
+          "naturalWidth": 426,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "",
+          "width": 112,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        }
+      ],
+      "mainCount": 1
+    },
+    {
+      "width": 320,
+      "route": "/services/figma-to-react-native",
+      "overflow": false,
+      "h1": "Figma to React Native",
+      "missingAlt": 0,
+      "images": [
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fmascot.png&w=48&q=75",
+          "width": 40,
+          "naturalWidth": 426,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "",
+          "width": 112,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        }
+      ],
+      "mainCount": 1
+    },
+    {
+      "width": 320,
+      "route": "/services",
+      "overflow": false,
+      "h1": "From your first idea to a working app.",
+      "missingAlt": 0,
+      "images": [
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fmascot.png&w=48&q=75",
+          "width": 40,
+          "naturalWidth": 426,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "",
+          "width": 112,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        }
+      ],
+      "mainCount": 1
+    },
+    {
+      "width": 320,
+      "route": "/contact",
+      "overflow": false,
+      "h1": "Your next app starts with hello.",
+      "missingAlt": 0,
+      "images": [
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fmascot.png&w=48&q=75",
+          "width": 40,
+          "naturalWidth": 426,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "",
+          "width": 112,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        }
+      ],
+      "mainCount": 1
+    },
+    {
+      "width": 390,
+      "route": "/",
+      "overflow": false,
+      "h1": "React Native developer.UI/UX designer.",
+      "missingAlt": 0,
+      "images": [
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fmascot.png&w=48&q=75",
+          "width": 40,
+          "naturalWidth": 426,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "",
+          "width": 138,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 148,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 34,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 292,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 34,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 292,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 34,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 112,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        }
+      ],
+      "mainCount": 1
+    },
+    {
+      "width": 390,
+      "route": "/work/vocabwise",
+      "overflow": false,
+      "h1": "VocabWise",
+      "missingAlt": 0,
+      "images": [
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fmascot.png&w=48&q=75",
+          "width": 40,
+          "naturalWidth": 426,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fapps%2Fvocabwise%2Fscreen-native-language.jpg&w=640&q=75",
+          "width": 226,
+          "naturalWidth": 245,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fapps%2Fvocabwise%2Ficon.webp&w=128&q=75",
+          "width": 54,
+          "naturalWidth": 1024,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "",
+          "width": 274,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fapps%2Fvocabwise%2Ficon.webp&w=128&q=75",
+          "width": 110,
+          "naturalWidth": 1024,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 128,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 128,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 128,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 128,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 128,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 128,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 112,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        }
+      ],
+      "mainCount": 1
+    },
+    {
+      "width": 390,
+      "route": "/work/gun-fire-grid",
+      "overflow": false,
+      "h1": "Gun Fire Grid: Shooting Puzzle",
+      "missingAlt": 0,
+      "images": [
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fmascot.png&w=48&q=75",
+          "width": 40,
+          "naturalWidth": 426,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fapps%2Fgunfire-grid%2Fscreen-title.jpg&w=640&q=75",
+          "width": 226,
+          "naturalWidth": 245,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fapps%2Fgunfire-grid%2Ficon.webp&w=128&q=75",
+          "width": 56,
+          "naturalWidth": 250,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "",
+          "width": 274,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fapps%2Fgunfire-grid%2Ficon.webp&w=128&q=75",
+          "width": 112,
+          "naturalWidth": 250,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 128,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 128,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 128,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 128,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 128,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 112,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        }
+      ],
+      "mainCount": 1
+    },
+    {
+      "width": 390,
+      "route": "/work/summit-smash",
+      "overflow": false,
+      "h1": "Summit Smash: Leader Fight",
+      "missingAlt": 0,
+      "images": [
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fmascot.png&w=48&q=75",
+          "width": 40,
+          "naturalWidth": 426,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fapps%2Fsummit-smash%2Ficon.jpg&w=128&q=75",
+          "width": 226,
+          "naturalWidth": 512,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fapps%2Fsummit-smash%2Ficon.jpg&w=128&q=75",
+          "width": 56,
+          "naturalWidth": 512,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "",
+          "width": 274,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fapps%2Fsummit-smash%2Ficon.jpg&w=128&q=75",
+          "width": 112,
+          "naturalWidth": 512,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 112,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        }
+      ],
+      "mainCount": 1
+    },
+    {
+      "width": 390,
+      "route": "/services/mobile-ui-ux-design",
+      "overflow": false,
+      "h1": "Mobile UI/UX design",
+      "missingAlt": 0,
+      "images": [
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fmascot.png&w=48&q=75",
+          "width": 40,
+          "naturalWidth": 426,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "",
+          "width": 112,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        }
+      ],
+      "mainCount": 1
+    },
+    {
+      "width": 390,
+      "route": "/services/react-native-development",
+      "overflow": false,
+      "h1": "React Native development",
+      "missingAlt": 0,
+      "images": [
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fmascot.png&w=48&q=75",
+          "width": 40,
+          "naturalWidth": 426,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "",
+          "width": 112,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        }
+      ],
+      "mainCount": 1
+    },
+    {
+      "width": 390,
+      "route": "/services/figma-to-react-native",
+      "overflow": false,
+      "h1": "Figma to React Native",
+      "missingAlt": 0,
+      "images": [
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fmascot.png&w=48&q=75",
+          "width": 40,
+          "naturalWidth": 426,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "",
+          "width": 112,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        }
+      ],
+      "mainCount": 1
+    },
+    {
+      "width": 390,
+      "route": "/services",
+      "overflow": false,
+      "h1": "From your first idea to a working app.",
+      "missingAlt": 0,
+      "images": [
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fmascot.png&w=48&q=75",
+          "width": 40,
+          "naturalWidth": 426,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "",
+          "width": 112,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        }
+      ],
+      "mainCount": 1
+    },
+    {
+      "width": 390,
+      "route": "/contact",
+      "overflow": false,
+      "h1": "Your next app starts with hello.",
+      "missingAlt": 0,
+      "images": [
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fmascot.png&w=48&q=75",
+          "width": 40,
+          "naturalWidth": 426,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "",
+          "width": 112,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        }
+      ],
+      "mainCount": 1
+    },
+    {
+      "width": 1440,
+      "route": "/",
+      "overflow": false,
+      "h1": "React Native developer.UI/UX designer.",
+      "missingAlt": 0,
+      "images": [
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fmascot.png&w=48&q=75",
+          "width": 40,
+          "naturalWidth": 426,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "",
+          "width": 198,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 208,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 34,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 576,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 34,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 576,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 34,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fmascot.png&w=256&q=75",
+          "width": 164,
+          "naturalWidth": 328,
+          "loading": "lazy",
+          "complete": false
+        }
+      ],
+      "mainCount": 1,
+      "actualWidth": 1440
+    },
+    {
+      "width": 1440,
+      "route": "/work/vocabwise",
+      "overflow": false,
+      "h1": "VocabWise",
+      "missingAlt": 0,
+      "images": [
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fmascot.png&w=48&q=75",
+          "width": 40,
+          "naturalWidth": 426,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fapps%2Fvocabwise%2Fscreen-native-language.jpg&w=640&q=75",
+          "width": 274,
+          "naturalWidth": 248,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fapps%2Fvocabwise%2Ficon.webp&w=384&q=75",
+          "width": 54,
+          "naturalWidth": 736,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fapps%2Fvocabwise%2Ffeature-banner.jpg&w=1080&q=75",
+          "width": 790,
+          "naturalWidth": 805,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fapps%2Fvocabwise%2Ficon.webp&w=384&q=75",
+          "width": 126,
+          "naturalWidth": 736,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "",
+          "width": 184,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 184,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 184,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 184,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 184,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 184,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fmascot.png&w=256&q=75",
+          "width": 164,
+          "naturalWidth": 328,
+          "loading": "lazy",
+          "complete": false
+        }
+      ],
+      "mainCount": 1,
+      "actualWidth": 1440
+    },
+    {
+      "width": 1440,
+      "route": "/work/gun-fire-grid",
+      "overflow": false,
+      "h1": "Gun Fire Grid: Shooting Puzzle",
+      "missingAlt": 0,
+      "images": [
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fmascot.png&w=48&q=75",
+          "width": 40,
+          "naturalWidth": 426,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fapps%2Fgunfire-grid%2Fscreen-title.jpg&w=640&q=75",
+          "width": 274,
+          "naturalWidth": 248,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fapps%2Fgunfire-grid%2Ficon.webp&w=384&q=75",
+          "width": 56,
+          "naturalWidth": 179,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fapps%2Fgunfire-grid%2Ffeature-banner.webp&w=1080&q=75",
+          "width": 790,
+          "naturalWidth": 805,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fapps%2Fgunfire-grid%2Ficon.webp&w=384&q=75",
+          "width": 128,
+          "naturalWidth": 179,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "",
+          "width": 225,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 225,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 225,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 225,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "",
+          "width": 225,
+          "naturalWidth": 0,
+          "loading": "lazy",
+          "complete": false
+        },
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fmascot.png&w=256&q=75",
+          "width": 164,
+          "naturalWidth": 328,
+          "loading": "lazy",
+          "complete": false
+        }
+      ],
+      "mainCount": 1,
+      "actualWidth": 1440
+    },
+    {
+      "width": 1440,
+      "route": "/work/summit-smash",
+      "overflow": false,
+      "h1": "Summit Smash: Leader Fight",
+      "missingAlt": 0,
+      "images": [
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fmascot.png&w=48&q=75",
+          "width": 40,
+          "naturalWidth": 426,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fapps%2Fsummit-smash%2Ficon.jpg&w=384&q=75",
+          "width": 274,
+          "naturalWidth": 368,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fapps%2Fsummit-smash%2Ficon.jpg&w=384&q=75",
+          "width": 56,
+          "naturalWidth": 368,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fapps%2Fsummit-smash%2Ffeature-banner.jpg&w=1080&q=75",
+          "width": 790,
+          "naturalWidth": 805,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fapps%2Fsummit-smash%2Ficon.jpg&w=384&q=75",
+          "width": 128,
+          "naturalWidth": 368,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fmascot.png&w=256&q=75",
+          "width": 164,
+          "naturalWidth": 328,
+          "loading": "lazy",
+          "complete": false
+        }
+      ],
+      "mainCount": 1,
+      "actualWidth": 1440
+    },
+    {
+      "width": 1440,
+      "route": "/services/mobile-ui-ux-design",
+      "overflow": false,
+      "h1": "Mobile UI/UX design",
+      "missingAlt": 0,
+      "images": [
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fmascot.png&w=48&q=75",
+          "width": 40,
+          "naturalWidth": 426,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fmascot.png&w=256&q=75",
+          "width": 164,
+          "naturalWidth": 328,
+          "loading": "lazy",
+          "complete": false
+        }
+      ],
+      "mainCount": 1,
+      "actualWidth": 1440
+    },
+    {
+      "width": 1440,
+      "route": "/services/react-native-development",
+      "overflow": false,
+      "h1": "React Native development",
+      "missingAlt": 0,
+      "images": [
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fmascot.png&w=48&q=75",
+          "width": 40,
+          "naturalWidth": 426,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fmascot.png&w=256&q=75",
+          "width": 164,
+          "naturalWidth": 328,
+          "loading": "lazy",
+          "complete": false
+        }
+      ],
+      "mainCount": 1,
+      "actualWidth": 1440
+    },
+    {
+      "width": 1440,
+      "route": "/services/figma-to-react-native",
+      "overflow": false,
+      "h1": "Figma to React Native",
+      "missingAlt": 0,
+      "images": [
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fmascot.png&w=48&q=75",
+          "width": 40,
+          "naturalWidth": 426,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fmascot.png&w=256&q=75",
+          "width": 164,
+          "naturalWidth": 328,
+          "loading": "lazy",
+          "complete": false
+        }
+      ],
+      "mainCount": 1,
+      "actualWidth": 1440
+    },
+    {
+      "width": 1440,
+      "route": "/services",
+      "overflow": false,
+      "h1": "From your first idea to a working app.",
+      "missingAlt": 0,
+      "images": [
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fmascot.png&w=48&q=75",
+          "width": 40,
+          "naturalWidth": 426,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fmascot.png&w=256&q=75",
+          "width": 164,
+          "naturalWidth": 328,
+          "loading": "lazy",
+          "complete": false
+        }
+      ],
+      "mainCount": 1,
+      "actualWidth": 1440
+    },
+    {
+      "width": 1440,
+      "route": "/contact",
+      "overflow": false,
+      "h1": "Your next app starts with hello.",
+      "missingAlt": 0,
+      "images": [
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fmascot.png&w=48&q=75",
+          "width": 40,
+          "naturalWidth": 426,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fmascot.png&w=256&q=75",
+          "width": 164,
+          "naturalWidth": 328,
+          "loading": "lazy",
+          "complete": true
+        }
+      ],
+      "mainCount": 1,
+      "actualWidth": 1440
+    }
+  ],
+  "lighthouse": [
+    {
+      "route": "/",
+      "scores": {
+        "performance": null,
+        "accessibility": 0.96,
+        "best-practices": 1,
+        "seo": 1
+      },
+      "metrics": {
+        "cumulative-layout-shift": 0
+      },
+      "failures": [
+        {
+          "id": "color-contrast",
+          "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+          "score": 0,
+          "details": {
+            "type": "table",
+            "headings": [
+              {
+                "key": "node",
+                "valueType": "node",
+                "subItemsHeading": {
+                  "key": "relatedNode",
+                  "valueType": "node"
+                },
+                "label": "Failing Elements"
+              }
+            ],
+            "items": [
+              {
+                "node": {
+                  "type": "node",
+                  "lhId": "1-0-P",
+                  "path": "1,HTML,1,BODY,4,DIV,3,MAIN,9,SECTION,0,DIV,0,P",
+                  "selector": "main#main-content > section.py-28 > div.mx-auto > p.font-mono",
+                  "boundingRect": {
+                    "top": 12949,
+                    "bottom": 12965,
+                    "left": 24,
+                    "right": 366,
+                    "width": 342,
+                    "height": 16
+                  },
+                  "snippet": "<p class=\"font-mono text-xs uppercase tracking-widest text-white/70 mb-6\">",
+                  "nodeLabel": "YOUR NEXT CHAPTER",
+                  "explanation": "Fix any of the following:\n  Element has insufficient color contrast of 4.04 (foreground color: #bfc2ff, background color: #2b35ff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+                },
+                "subItems": {
+                  "type": "subitems",
+                  "items": [
+                    {
+                      "relatedNode": {
+                        "type": "node",
+                        "lhId": "1-1-SECTION",
+                        "path": "1,HTML,1,BODY,4,DIV,3,MAIN,9,SECTION",
+                        "selector": "body.bg-paper > div > main#main-content > section.py-28",
+                        "boundingRect": {
+                          "top": 12837,
+                          "bottom": 13437,
+                          "left": 0,
+                          "right": 390,
+                          "width": 390,
+                          "height": 600
+                        },
+                        "snippet": "<section aria-labelledby=\"homecta-section-1\" class=\"py-28 md:py-36 px-6 md:px-12 text-center text-white\" style=\"background:#2B35FF\">",
+                        "nodeLabel": "YOUR NEXT CHAPTER\n\nGot an app idea? Let's write its first chapter.\n\nTell me who…"
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "debugData": {
+              "type": "debugdata",
+              "impact": "serious",
+              "tags": [
+                "cat.color",
+                "wcag2aa",
+                "wcag143",
+                "TTv5",
+                "TT13.c",
+                "EN-301-549",
+                "EN-9.1.4.3",
+                "ACT",
+                "RGAAv4",
+                "RGAA-3.2.1"
+              ]
+            }
+          }
+        }
+      ],
+      "warnings": [],
+      "performanceNote": "Bundled DevTools audit does not gather FCP/LCP; use the separate throttled performance observations instead."
+    },
+    {
+      "route": "/work/gun-fire-grid",
+      "scores": {
+        "performance": null,
+        "accessibility": 0.96,
+        "best-practices": 1,
+        "seo": 1
+      },
+      "metrics": {
+        "cumulative-layout-shift": 0
+      },
+      "failures": [
+        {
+          "id": "color-contrast",
+          "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+          "score": 0,
+          "details": {
+            "type": "table",
+            "headings": [
+              {
+                "key": "node",
+                "valueType": "node",
+                "subItemsHeading": {
+                  "key": "relatedNode",
+                  "valueType": "node"
+                },
+                "label": "Failing Elements"
+              }
+            ],
+            "items": [
+              {
+                "node": {
+                  "type": "node",
+                  "lhId": "1-0-P",
+                  "path": "1,HTML,1,BODY,4,DIV,5,MAIN,3,SECTION,0,DIV,0,P",
+                  "selector": "main#main-content > section.py-28 > div.mx-auto > p.font-mono",
+                  "boundingRect": {
+                    "top": 5664,
+                    "bottom": 5680,
+                    "left": 24,
+                    "right": 366,
+                    "width": 342,
+                    "height": 16
+                  },
+                  "snippet": "<p class=\"font-mono text-xs uppercase tracking-widest text-white/70 mb-6\">",
+                  "nodeLabel": "YOUR NEXT CHAPTER",
+                  "explanation": "Fix any of the following:\n  Element has insufficient color contrast of 4.04 (foreground color: #bfc2ff, background color: #2b35ff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+                },
+                "subItems": {
+                  "type": "subitems",
+                  "items": [
+                    {
+                      "relatedNode": {
+                        "type": "node",
+                        "lhId": "1-1-SECTION",
+                        "path": "1,HTML,1,BODY,4,DIV,5,MAIN,3,SECTION",
+                        "selector": "body.bg-paper > div > main#main-content > section.py-28",
+                        "boundingRect": {
+                          "top": 5552,
+                          "bottom": 6152,
+                          "left": 0,
+                          "right": 390,
+                          "width": 390,
+                          "height": 600
+                        },
+                        "snippet": "<section aria-labelledby=\"homecta-section-1\" class=\"py-28 md:py-36 px-6 md:px-12 text-center text-white\" style=\"background:#2B35FF\">",
+                        "nodeLabel": "YOUR NEXT CHAPTER\n\nGot an app idea? Let's write its first chapter.\n\nTell me who…"
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "debugData": {
+              "type": "debugdata",
+              "impact": "serious",
+              "tags": [
+                "cat.color",
+                "wcag2aa",
+                "wcag143",
+                "TTv5",
+                "TT13.c",
+                "EN-301-549",
+                "EN-9.1.4.3",
+                "ACT",
+                "RGAAv4",
+                "RGAA-3.2.1"
+              ]
+            }
+          }
+        }
+      ],
+      "warnings": [],
+      "performanceNote": "Bundled DevTools audit does not gather FCP/LCP; use the separate throttled performance observations instead."
+    },
+    {
+      "route": "/services/react-native-development",
+      "scores": {
+        "performance": null,
+        "accessibility": 0.97,
+        "best-practices": 1,
+        "seo": 1
+      },
+      "metrics": {
+        "cumulative-layout-shift": 0
+      },
+      "failures": [
+        {
+          "id": "color-contrast",
+          "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+          "score": 0,
+          "details": {
+            "type": "table",
+            "headings": [
+              {
+                "key": "node",
+                "valueType": "node",
+                "subItemsHeading": {
+                  "key": "relatedNode",
+                  "valueType": "node"
+                },
+                "label": "Failing Elements"
+              }
+            ],
+            "items": [
+              {
+                "node": {
+                  "type": "node",
+                  "lhId": "1-0-P",
+                  "path": "1,HTML,1,BODY,4,DIV,5,MAIN,4,SECTION,0,DIV,0,P",
+                  "selector": "main#main-content > section.py-28 > div.mx-auto > p.font-mono",
+                  "boundingRect": {
+                    "top": 4229,
+                    "bottom": 4245,
+                    "left": 24,
+                    "right": 366,
+                    "width": 342,
+                    "height": 16
+                  },
+                  "snippet": "<p class=\"font-mono text-xs uppercase tracking-widest text-white/70 mb-6\">",
+                  "nodeLabel": "YOUR NEXT CHAPTER",
+                  "explanation": "Fix any of the following:\n  Element has insufficient color contrast of 4.04 (foreground color: #bfc2ff, background color: #2b35ff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+                },
+                "subItems": {
+                  "type": "subitems",
+                  "items": [
+                    {
+                      "relatedNode": {
+                        "type": "node",
+                        "lhId": "1-1-SECTION",
+                        "path": "1,HTML,1,BODY,4,DIV,5,MAIN,4,SECTION",
+                        "selector": "body.bg-paper > div > main#main-content > section.py-28",
+                        "boundingRect": {
+                          "top": 4117,
+                          "bottom": 4717,
+                          "left": 0,
+                          "right": 390,
+                          "width": 390,
+                          "height": 600
+                        },
+                        "snippet": "<section aria-labelledby=\"homecta-section-1\" class=\"py-28 md:py-36 px-6 md:px-12 text-center text-white\" style=\"background:#2B35FF\">",
+                        "nodeLabel": "YOUR NEXT CHAPTER\n\nGot an app idea? Let's write its first chapter.\n\nTell me who…"
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "debugData": {
+              "type": "debugdata",
+              "impact": "serious",
+              "tags": [
+                "cat.color",
+                "wcag2aa",
+                "wcag143",
+                "TTv5",
+                "TT13.c",
+                "EN-301-549",
+                "EN-9.1.4.3",
+                "ACT",
+                "RGAAv4",
+                "RGAA-3.2.1"
+              ]
+            }
+          }
+        }
+      ],
+      "warnings": [],
+      "performanceNote": "Bundled DevTools audit does not gather FCP/LCP; use the separate throttled performance observations instead."
+    },
+    {
+      "route": "/contact",
+      "scores": {
+        "performance": null,
+        "accessibility": 1,
+        "best-practices": 1,
+        "seo": 1
+      },
+      "metrics": {
+        "cumulative-layout-shift": 0
+      },
+      "failures": [],
+      "warnings": [],
+      "performanceNote": "Bundled DevTools audit does not gather FCP/LCP; use the separate throttled performance observations instead."
+    }
+  ],
+  "interactions": [
+    "Gallery opens by keyboard, focuses Close, Escape closes and restores focus",
+    "Mobile menu opens and closes with Escape",
+    "Reduced-motion preference disables decorative marquee",
+    "Service content remains visible with JavaScript disabled"
+  ],
+  "errors": []
+}

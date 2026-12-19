@@ -1,4 +1,5 @@
 export type Mindset = "designer" | "developer";
+export type ServiceSlug = "mobile-ui-ux-design" | "react-native-development" | "figma-to-react-native";
 export type SectionCopy = { eyebrow: string; heading: string; body: string; mindset: Mindset; cta?: { label: string; href: string } };
 
 export const profile = {
@@ -46,7 +47,7 @@ export const legalSeo = [
 ] as const;
 
 export const home = {
-  hero: { eyebrow: "HARSH GALATHIYA / REACT NATIVE · UI/UX", heading: "Your next app. Built to feel right.", body: "I’m Harsh Galathiya, a React Native developer and UI/UX designer in Gujarat, India. I build iOS and Android apps with Expo, bringing thoughtful design into every screen.", mindset: "developer", cta: { label: "See selected work", href: "/work" } } satisfies SectionCopy,
+  hero: { eyebrow: "HARSH GALATHIYA / REACT NATIVE · UI/UX", heading: "React Native developer. UI/UX designer.", body: "I’m Harsh Galathiya, a React Native developer and UI/UX designer in Gujarat, India. I build iOS and Android apps with Expo, bringing thoughtful design into every screen.", mindset: "developer", cta: { label: "See selected work", href: "/work" } } satisfies SectionCopy,
   heroLead: "I design apps people", heroHighlight: "remember,", heroEnd: "then build them to feel right.",
   hiringCta: "Hiring? Quick facts",
   stories: { eyebrow: "01 · Choose your path", heading: "Which story are *you* in?", body: "A new app, a growing team, or a product that needs a clearer direction.", mindset: "designer" } satisfies SectionCopy,
@@ -72,10 +73,10 @@ export const chapters = [
 ] as const;
 
 export const services = [
-  { num: "01", title: "Mobile UI/UX design", tags: ["Figma", "Mobile flows", "Prototypes"], desc: "Help people find their way through your app. I use Figma to connect user flows, screen layouts and interaction states.", description: "Make the main journey easier to follow, from the first screen to the task people came to complete. We agree which flows and screens to design before work starts.", highlights: ["Main user flows and screen structure", "Figma layouts and reusable design elements", "Loading, empty and error states", "Design review and implementation notes"], mindset: "designer" },
-  { num: "02", title: "React Native development", tags: ["React Native", "Expo", "iOS & Android"], desc: "Bring your mobile design into a working app. React Native and Expo keep the iOS and Android build connected through a shared codebase.", description: "Build the agreed screens and interactions in React Native with Expo. We define platform needs, integrations and review points around your app's scope.", highlights: ["Cross-platform mobile app development", "Reusable screen components", "Interaction and screen-state review", "Build and handoff tasks agreed to scope"], mindset: "developer" },
-  { num: "03", title: "Figma to React Native", tags: ["Design to code", "Components", "UI review"], desc: "Keep the details that make your design work. I connect Figma layouts and states to reusable React Native components.", description: "Turn an existing Figma design into app screens while keeping hierarchy, spacing and feedback in view. We review differences together and document the decisions.", highlights: ["Design review before implementation", "Shared colour, spacing and type decisions", "Components mapped to Figma elements", "UI review against the agreed design"], mindset: "developer" },
-] satisfies { num: string; title: string; tags: string[]; desc: string; description: string; highlights: string[]; mindset: Mindset }[];
+  { num: "01", slug: "mobile-ui-ux-design" as const, title: "Mobile UI/UX design", tags: ["Figma", "Mobile flows", "Prototypes"], desc: "Help people find their way through your app. I use Figma to connect user flows, screen layouts and interaction states.", description: "Make the main journey easier to follow, from the first screen to the task people came to complete. We agree which flows and screens to design before work starts.", highlights: ["Main user flows and screen structure", "Figma layouts and reusable design elements", "Loading, empty and error states", "Design review and implementation notes"], mindset: "designer" },
+  { num: "02", slug: "react-native-development" as const, title: "React Native development", tags: ["React Native", "Expo", "iOS & Android"], desc: "Bring your mobile design into a working app. React Native and Expo keep the iOS and Android build connected through a shared codebase.", description: "Build the agreed screens and interactions in React Native with Expo. We define platform needs, integrations and review points around your app's scope.", highlights: ["Cross-platform mobile app development", "Reusable screen components", "Interaction and screen-state review", "Build and handoff tasks agreed to scope"], mindset: "developer" },
+  { num: "03", slug: "figma-to-react-native" as const, title: "Figma to React Native", tags: ["Design to code", "Components", "UI review"], desc: "Keep the details that make your design work. I connect Figma layouts and states to reusable React Native components.", description: "Turn an existing Figma design into app screens while keeping hierarchy, spacing and feedback in view. We review differences together and document the decisions.", highlights: ["Design review before implementation", "Shared colour, spacing and type decisions", "Components mapped to Figma elements", "UI review against the agreed design"], mindset: "developer" },
+] satisfies { num: string; slug: ServiceSlug; title: string; tags: string[]; desc: string; description: string; highlights: string[]; mindset: Mindset }[];
 
 export const quickFacts = [
   { label: "Roles", val: profile.role }, { label: "Currently", val: `React Native Developer at ${profile.currentCompany}` },
@@ -88,6 +89,7 @@ export type CaseAsset = { src: string; title: string; caption: string; alt: stri
 export type CaseStudy = {
   num: string;
   id: string;
+  slug: string;
   title: string;
   category: string;
   summary: string;
@@ -107,7 +109,8 @@ export type CaseStudy = {
 export const cases: CaseStudy[] = [{
   num: "Case 01 · Mobile learning",
   id: "case-01",
-  title: "Vocabwise",
+  slug: "vocabwise",
+  title: "VocabWise",
   category: "English vocabulary",
   summary: "Vocabwise helps English learners understand new words, practice using them in context, and revisit them over time.",
   role: "Product UX and app development",
@@ -118,7 +121,7 @@ export const cases: CaseStudy[] = [{
   mindset: "designer",
   published: true,
   icon: {
-    src: "/apps/vocabwise/icon.png",
+    src: "/apps/vocabwise/icon.webp",
     alt: "Vocabwise app icon featuring a tilted indigo rounded square with a white V mark and orange accent dot",
     caption: "Adaptive app icon mark designed around a tilted indigo tile and accent dot.",
     padded: true,
@@ -178,7 +181,8 @@ export const cases: CaseStudy[] = [{
 }, {
   num: "Case 02 · Mobile game",
   id: "case-02",
-  title: "Gunfire Grid",
+  slug: "gun-fire-grid",
+  title: "Gun Fire Grid: Shooting Puzzle",
   category: "Tactical puzzle game",
   summary: "Gunfire Grid is an Android tactical grid-puzzle game where players read enemy firing lanes, use cover, and clear levels within par.",
   role: "Game UI/UX and Android development",
@@ -189,13 +193,13 @@ export const cases: CaseStudy[] = [{
   mindset: "developer",
   published: true,
   icon: {
-    src: "/apps/gunfire-grid/icon.png",
+    src: "/apps/gunfire-grid/icon.webp",
     alt: "Gunfire Grid app icon showing the headband character inside a golden crosshair target on a blue radial background",
     caption: "Launcher icon pairing the hero character with a golden crosshair target.",
     padded: false,
   },
   banner: {
-    src: "/apps/gunfire-grid/feature-banner.png",
+    src: "/apps/gunfire-grid/feature-banner.webp",
     title: "Feature graphic",
     caption: "Store feature banner showcasing the isometric tactical grid, cover crates, and enemy firing lines.",
     alt: "Gunfire Grid feature graphic reading Anticipate the gunfire. Survive. with an isometric grid battle on cream graph paper",
@@ -239,10 +243,11 @@ export const cases: CaseStudy[] = [{
     { title: "Result", body: "Delivered the full campaign loop across chapters, local progress storage, Cloud Firestore level syncing, and store visual assets. Player retention metrics and external ratings are not reported here.", mindset: "developer" },
     { title: "What I’d do differently", body: "I’d run playtests across wider phone aspect ratios earlier to fine-tune thumb reach between the grid board and bottom action buttons, and gather completion data per level to tune par thresholds.", mindset: "designer" },
   ],
-  links: [{ label: "Privacy Policy", href: "/gunfire-grid/privacy-policy" }],
+  links: [{ label: "View Gun Fire Grid on Google Play", href: "https://play.google.com/store/apps/details?id=com.game.gunfiregrid" }, { label: "Privacy Policy", href: "/gunfire-grid/privacy-policy" }],
 }, {
   num: "Case 03 · Arcade fighter",
   id: "case-03",
+  slug: "summit-smash",
   title: "Summit Smash: Leader Fight",
   category: "Mobile fighting game",
   summary: "Summit Smash: Leader Fight is a stylized low-poly arcade fighting game featuring versus arenas, unlockable outfits, and offline local progression.",

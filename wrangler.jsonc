@@ -6,7 +6,9 @@
   "compatibility_flags": ["nodejs_compat"],
   "assets": {
     "directory": ".open-next/assets",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
+    // Preserve Google's exact .html verification URL; Next.js handles page routes.
+    "html_handling": "none"
   },
   "services": [
     {

@@ -1,0 +1,142 @@
+{
+  "timestamp": "2026-12-19T17:50:27.184Z",
+  "environment": "Local Cloudflare Worker preview; Chrome, 390x844, 4x CPU slowdown, 150ms latency, 1.6Mbps download/750Kbps upload; one cold navigation per route. Lab observations, not field Core Web Vitals.",
+  "pages": [
+    {
+      "route": "/",
+      "lcp": {
+        "ms": 1988,
+        "element": "H1",
+        "text": "React Native developer.UI/UX designer."
+      },
+      "cls": 0,
+      "longTasks": [
+        {
+          "start": 1050,
+          "duration": 970
+        },
+        {
+          "start": 2952.5,
+          "duration": 206
+        },
+        {
+          "start": 3249.100000000559,
+          "duration": 60
+        },
+        {
+          "start": 3529.4000000003725,
+          "duration": 84
+        }
+      ],
+      "clsSession": 0,
+      "clsStart": 0,
+      "clsLast": 0,
+      "ttfbMs": 151.90000000037253,
+      "fcpMs": 1988,
+      "transferBytes": 965121,
+      "jsTransferBytes": 221786,
+      "images": [
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fmascot.png&w=48&q=75",
+          "renderedWidth": 40,
+          "naturalWidth": 426
+        }
+      ],
+      "longTaskBlockingMs": 1120
+    },
+    {
+      "route": "/work/gun-fire-grid",
+      "lcp": {
+        "ms": 1524,
+        "element": "P",
+        "text": "Gunfire Grid is an Android tactical grid-puzzle game where players read enemy firing lanes, use cove"
+      },
+      "cls": 0,
+      "longTasks": [
+        {
+          "start": 1051.699999999255,
+          "duration": 469
+        },
+        {
+          "start": 2998.5999999996275,
+          "duration": 277
+        },
+        {
+          "start": 3333.899999999441,
+          "duration": 64
+        }
+      ],
+      "clsSession": 0,
+      "clsStart": 0,
+      "clsLast": 0,
+      "ttfbMs": 151.29999999981374,
+      "fcpMs": 1524,
+      "transferBytes": 1113919,
+      "jsTransferBytes": 225807,
+      "images": [
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fmascot.png&w=48&q=75",
+          "renderedWidth": 40,
+          "naturalWidth": 426
+        },
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fapps%2Fgunfire-grid%2Fscreen-title.jpg&w=640&q=75",
+          "renderedWidth": 226,
+          "naturalWidth": 245
+        },
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fapps%2Fgunfire-grid%2Ficon.webp&w=128&q=75",
+          "renderedWidth": 56,
+          "naturalWidth": 250
+        }
+      ],
+      "longTaskBlockingMs": 660
+    },
+    {
+      "route": "/services/react-native-development",
+      "lcp": {
+        "ms": 1528,
+        "element": "P",
+        "text": "For a mobile app that needs a working implementation, I build React Native screens and interactions "
+      },
+      "cls": 0,
+      "longTasks": [
+        {
+          "start": 1063.0999999996275,
+          "duration": 462
+        },
+        {
+          "start": 2932.699999999255,
+          "duration": 251
+        },
+        {
+          "start": 3226.699999999255,
+          "duration": 55
+        },
+        {
+          "start": 3451.5,
+          "duration": 55
+        },
+        {
+          "start": 3537.199999999255,
+          "duration": 54
+        }
+      ],
+      "clsSession": 0,
+      "clsStart": 0,
+      "clsLast": 0,
+      "ttfbMs": 151.09999999962747,
+      "fcpMs": 1528,
+      "transferBytes": 976097,
+      "jsTransferBytes": 228423,
+      "images": [
+        {
+          "src": "http://127.0.0.1:3002/_next/image?url=%2Fmascot.png&w=48&q=75",
+          "renderedWidth": 40,
+          "naturalWidth": 426
+        }
+      ],
+      "longTaskBlockingMs": 627
+    }
+  ]
+}

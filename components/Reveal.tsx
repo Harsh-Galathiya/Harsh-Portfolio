@@ -26,6 +26,7 @@ export function FadeUp({ children, delay = 0, className = "" }: { children: Reac
   const reducedMotion = useReducedMotion();
   return (
     <motion.div
+      data-reveal="true"
       className={className}
       initial={reducedMotion ? false : { opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}

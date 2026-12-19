@@ -1,4 +1,4 @@
-import { about, cases, journal, navigation, profile, siteUrl } from "@/content/site";
+import { about, cases, journal, navigation, profile, services, siteUrl } from "@/content/site";
 
 export const dynamic = "force-static";
 
@@ -14,7 +14,9 @@ export function GET() {
     "## Experience",
     ...about.experience.map(job => `- ${job.company}, ${job.location}: ${job.role} (${job.dates}). ${job.summary}`),
     "## Selected apps and games",
-    ...cases.filter(project => project.published).map(project => `- ${project.title}: ${project.summary} Stack: ${project.stack}. ${siteUrl}/work#${project.id}`),
+    ...cases.filter(project => project.published).map(project => `- ${project.title}: ${project.summary} Stack: ${project.stack}. ${siteUrl}/work/${project.slug}`),
+    "## Services",
+    ...services.map(service => `- ${service.title}: ${service.description} ${siteUrl}/services/${service.slug}`),
     "## Journal",
     ...journal.filter(post => post.published).map(post => `- ${post.title}: ${siteUrl}/thoughts/${post.slug}`),
     "## Contact and profiles",

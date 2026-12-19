@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { profile, seo, siteUrl } from "@/content/site";
+import { profile, siteUrl } from "@/content/site";
+import { publishedPages } from "@/content/discovery";
 
 export type SeoPage = { path: string; title: string; description: string; keyword?: string };
 export function pageMetadata(page: SeoPage, published = true): Metadata {
@@ -13,4 +14,4 @@ export function pageMetadata(page: SeoPage, published = true): Metadata {
     robots: { index: published, follow: true },
   };
 }
-export const publicPages = Object.values(seo);
+export const publicPages = publishedPages;

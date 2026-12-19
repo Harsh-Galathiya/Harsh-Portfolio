@@ -37,7 +37,7 @@ export default function WhatIDoAndHiring() {
                 </div>
                 <div className="md:col-span-5">
                   <h3 className="text-2xl md:text-3xl font-medium tracking-tight text-ink">
-                    {cap.title}
+                    <Link href={`/services/${cap.slug}`}>{cap.title}</Link>
                   </h3>
                 </div>
                 <div className="md:col-span-5">

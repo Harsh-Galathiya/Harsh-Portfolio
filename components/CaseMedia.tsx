@@ -193,7 +193,6 @@ export function CaseAssetGallery({ caseItem, onSelectAsset }: CaseAssetGalleryPr
               <button
                 type="button"
                 onClick={() => onSelectAsset(caseItem.banner!)}
-                aria-label={`View ${caseItem.banner.title} full screen`}
                 className="group md:col-span-8 rounded-[24px] overflow-hidden bg-[#F5F5F1] hairline-border text-left transition-all duration-300 hover:border-[#2B35FF] flex flex-col"
               >
                 <div className="w-full aspect-[1024/500] overflow-hidden bg-white/60">
@@ -224,7 +223,6 @@ export function CaseAssetGallery({ caseItem, onSelectAsset }: CaseAssetGalleryPr
                     alt: caseItem.icon!.alt,
                   })
                 }
-                aria-label={`View ${caseItem.title} app icon full screen`}
                 className="group md:col-span-4 rounded-[24px] overflow-hidden bg-[#F5F5F1] hairline-border text-left transition-all duration-300 hover:border-[#2B35FF] flex flex-col justify-between"
               >
                 <div className="flex-1 flex items-center justify-center p-8 bg-[#F5F5F1]">
@@ -265,7 +263,6 @@ export function CaseAssetGallery({ caseItem, onSelectAsset }: CaseAssetGalleryPr
                 key={screen.src}
                 type="button"
                 onClick={() => onSelectAsset(screen)}
-                aria-label={`Inspect screen ${idx + 1}: ${screen.title}`}
                 className="group rounded-[20px] overflow-hidden bg-[#F5F5F1] hairline-border text-left transition-all duration-300 hover:border-[#2B35FF] hover:-translate-y-0.5 flex flex-col"
               >
                 <div className="w-full aspect-[9/16] overflow-hidden bg-white/60">
