@@ -48,6 +48,13 @@ async function request(path, expected = 200) {
     assert.ok(actual.equals(fs.readFileSync(`public/${file}`)), `${file}: served verification content differs from the original public file`);
     console.log(`Google verification file passed: /${file} (HTTP 200, exact bytes, no redirect).`);
   }
+  if (fs.existsSync('public/app-ads.txt')) {
+    const response = await request('/app-ads.txt');
+    assert.match(response.headers.get('content-type') || '', /text\/plain/, '/app-ads.txt');
+    const actual = Buffer.from(await response.arrayBuffer());
+    assert.ok(actual.equals(fs.readFileSync('public/app-ads.txt')), 'app-ads.txt: served content differs from public/app-ads.txt');
+    console.log('AdMob file passed: /app-ads.txt (HTTP 200, text/plain, exact bytes, no redirect).');
+  }
   for (const page of pages) assert.ok(sitemap.includes(`<loc>${siteUrl}${page.path === '/' ? '' : page.path}</loc>`), `${page.path}: missing from HTTP sitemap`);
   for (const path of ['/opengraph-image', ...Object.values(seo).filter(page => page.path !== '/').map(page => `${page.path}/opengraph-image`), ...projectPages.map(page => `${page.path}/opengraph-image`), ...servicePages.map(page => `${page.path}/opengraph-image`), ...journal.filter(post => post.published).map(post => `/thoughts/${post.slug}/opengraph-image`)]) {
     const image = await request(path);

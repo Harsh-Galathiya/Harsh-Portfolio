@@ -42,7 +42,7 @@ export const seo = {
 } as const;
 
 export const legalSeo = [
-  { path: "/gunfire-grid/privacy-policy", title: "Gunfire Grid Privacy Policy | Harsh Galathiya", description: "Learn how Gunfire Grid stores local game data, downloads levels through Firebase, and handles support requests and privacy questions." },
+  { path: "/gunfire-grid/privacy-policy", title: "Gunfire Grid Privacy Policy | Harsh Galathiya", description: "Learn how Gunfire Grid stores local game data, downloads levels through Firebase, shows ads via Google AdMob, and handles privacy requests." },
   { path: "/summit-smash/privacy-policy", title: "Summit Smash Privacy Policy | Harsh Galathiya", description: "Read how Summit Smash: Leader Fight stores game progress on your device, uses device features, and handles support requests and privacy questions." },
 ] as const;
 

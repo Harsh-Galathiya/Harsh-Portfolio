@@ -35,9 +35,9 @@ export default function PrivacyPolicyPage() {
           </h1>
 
           <div className="mt-8 max-w-3xl hairline-divider pt-6">
-            <p className="font-mono text-sm text-[#5E5E58]"><strong>Last updated November 28, 2026</strong></p>
+            <p className="font-mono text-sm text-[#5E5E58]"><strong>Last updated December 20, 2026</strong></p>
             <p className="mt-5 text-[18px] leading-relaxed text-[#5E5E58] md:text-[20px]">
-              This policy explains how the Gunfire Grid Android game, developed by Harsh Galathiya, handles information when you play, download levels, or contact support.
+              This policy explains how the Gunfire Grid Android game, developed by Harsh Galathiya, handles information when you play, download levels, view ads, or contact support.
             </p>
           </div>
 
@@ -58,7 +58,20 @@ export default function PrivacyPolicyPage() {
                 <a className="text-[#2B35FF] underline underline-offset-4" href="https://policies.google.com/privacy">Google Privacy Policy</a>
               </p>
               <p className="leading-relaxed text-[#5E5E58]">
-                The current game has no third-party ads, real-money purchases, in-app analytics, or crash-reporting service. We do not sell player data or share it with advertisers. The app does not use your contacts, camera, microphone, precise location, photos, or advertising ID. The game can use your device&apos;s vibration feature for feedback.
+                Gunfire Grid does not offer real-money purchases, require an account, or use a separate in-app analytics or crash-reporting service. The app does not use your contacts, camera, microphone, precise location, or photos. The game can use your device&apos;s vibration feature for feedback.
+              </p>
+            </section>
+
+            <section aria-labelledby="ads-title" className="space-y-3">
+              <h2 id="ads-title" className="text-2xl font-medium tracking-tight text-ink">Advertising (Google AdMob)</h2>
+              <p className="leading-relaxed text-[#5E5E58]">
+                Gunfire Grid shows ads served by Google AdMob (Google Mobile Ads SDK). To deliver, measure, and protect ads from fraud, Google AdMob and its advertising partners may automatically collect and process device identifiers (including the Android Advertising ID), IP address (which may be used to estimate approximate location), device and app information, ad interaction data, and diagnostic performance data. Depending on your region and consent choices, this information may be used for personalized or non-personalized advertising.
+              </p>
+              <p className="leading-relaxed text-[#5E5E58]">
+                You can reset or delete your Advertising ID in <strong>Android Settings → Google → Ads</strong> (or <strong>Privacy → Ads</strong>, depending on your device) and manage ad preferences in your Google Account. Where consent is required by law, the app may ask for your choice before showing personalized ads.{" "}
+                <a className="text-[#2B35FF] underline underline-offset-4" href="https://policies.google.com/technologies/ads">How Google uses ads data</a>
+                {" · "}
+                <a className="text-[#2B35FF] underline underline-offset-4" href="https://policies.google.com/technologies/partner-sites">Google partner sites</a>
               </p>
             </section>
 
